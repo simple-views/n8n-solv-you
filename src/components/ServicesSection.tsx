@@ -1,4 +1,5 @@
 import { Mail, Headphones, CheckCircle2 } from "lucide-react";
+import { motion } from "framer-motion";
 import ScrollReveal from "./ScrollReveal";
 
 const services = [
@@ -43,21 +44,44 @@ const ServicesSection = () => {
         <div className="grid md:grid-cols-2 gap-8">
           {services.map((service, index) => (
             <ScrollReveal key={service.title} delay={index * 0.15}>
-              <div className="card-elevated p-8 md:p-10 h-full group">
-                <div className="w-14 h-14 rounded-xl bg-accent/10 flex items-center justify-center mb-6 group-hover:bg-accent/20 transition-colors duration-300">
+              <motion.div
+                className="card-elevated p-8 md:p-10 h-full group relative overflow-hidden"
+                whileHover={{ y: -4 }}
+                transition={{ duration: 0.3 }}
+              >
+                {/* Animated accent line on top */}
+                <motion.div
+                  className="absolute top-0 left-0 h-1 bg-gradient-to-r from-accent to-accent/50"
+                  initial={{ width: "0%" }}
+                  whileInView={{ width: "100%" }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.8, delay: index * 0.2 }}
+                />
+
+                <motion.div
+                  className="w-14 h-14 rounded-xl bg-accent/10 flex items-center justify-center mb-6 group-hover:bg-accent/20 transition-colors duration-300"
+                  whileHover={{ scale: 1.1, rotate: -5 }}
+                >
                   <service.icon className="h-7 w-7 text-accent" />
-                </div>
+                </motion.div>
                 <h3 className="text-2xl font-bold text-foreground mb-3">{service.title}</h3>
                 <p className="text-muted-foreground mb-6 leading-relaxed">{service.description}</p>
                 <ul className="space-y-3">
-                  {service.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-3">
+                  {service.features.map((feature, fIndex) => (
+                    <motion.li
+                      key={feature}
+                      className="flex items-start gap-3"
+                      initial={{ opacity: 0, x: -10 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.3 + fIndex * 0.1 }}
+                    >
                       <CheckCircle2 className="h-5 w-5 text-accent flex-shrink-0 mt-0.5" />
                       <span className="text-foreground/80 text-sm">{feature}</span>
-                    </li>
+                    </motion.li>
                   ))}
                 </ul>
-              </div>
+              </motion.div>
             </ScrollReveal>
           ))}
         </div>

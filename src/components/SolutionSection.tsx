@@ -1,4 +1,5 @@
 import { Workflow, Shield, IndianRupee, Settings } from "lucide-react";
+import { motion } from "framer-motion";
 import ScrollReveal from "./ScrollReveal";
 
 const solutions = [
@@ -43,13 +44,21 @@ const SolutionSection = () => {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {solutions.map((solution, index) => (
             <ScrollReveal key={solution.title} delay={index * 0.1}>
-              <div className="card-elevated p-6 text-center h-full">
-                <div className="w-14 h-14 rounded-xl bg-accent/10 flex items-center justify-center mx-auto mb-4">
+              <motion.div
+                className="card-elevated p-6 text-center h-full group cursor-pointer"
+                whileHover={{ y: -8 }}
+                transition={{ duration: 0.3 }}
+              >
+                <motion.div
+                  className="w-14 h-14 rounded-xl bg-accent/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-accent/20 transition-colors duration-300"
+                  whileHover={{ rotate: -10, scale: 1.15 }}
+                  transition={{ duration: 0.3 }}
+                >
                   <solution.icon className="h-7 w-7 text-accent" />
-                </div>
+                </motion.div>
                 <h3 className="text-lg font-semibold text-foreground mb-2">{solution.title}</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">{solution.description}</p>
-              </div>
+              </motion.div>
             </ScrollReveal>
           ))}
         </div>

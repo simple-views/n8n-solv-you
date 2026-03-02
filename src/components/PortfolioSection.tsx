@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
 import ScrollReveal from "./ScrollReveal";
 
 const projects = [
@@ -35,36 +35,57 @@ const PortfolioSection = () => {
         <div className="grid md:grid-cols-2 gap-8">
           {projects.map((project, index) => (
             <ScrollReveal key={project.title} delay={index * 0.15}>
-              <div className="card-elevated overflow-hidden h-full">
-                {/* Header bar */}
-                <div className="h-2 cta-gradient" />
+              <motion.div
+                className="card-elevated overflow-hidden h-full"
+                whileHover={{ y: -6 }}
+                transition={{ duration: 0.3 }}
+              >
+                {/* Animated header bar */}
+                <motion.div
+                  className="h-2 cta-gradient"
+                  initial={{ scaleX: 0, originX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: index * 0.2 }}
+                />
                 <div className="p-8">
                   <h3 className="text-xl font-bold text-foreground mb-6">{project.title}</h3>
 
                   <div className="space-y-4">
-                    <div>
-                      <span className="text-xs font-semibold text-destructive uppercase tracking-wider">Problem</span>
-                      <p className="text-sm text-muted-foreground mt-1">{project.problem}</p>
-                    </div>
-                    <div>
-                      <span className="text-xs font-semibold text-accent uppercase tracking-wider">Solution</span>
-                      <p className="text-sm text-muted-foreground mt-1">{project.solution}</p>
-                    </div>
-                    <div>
-                      <span className="text-xs font-semibold text-accent uppercase tracking-wider">Result</span>
-                      <p className="text-sm text-foreground font-medium mt-1">{project.result}</p>
-                    </div>
+                    {[
+                      { label: "Problem", value: project.problem, color: "text-destructive" },
+                      { label: "Solution", value: project.solution, color: "text-accent" },
+                      { label: "Result", value: project.result, color: "text-accent", bold: true },
+                    ].map((item, i) => (
+                      <motion.div
+                        key={item.label}
+                        initial={{ opacity: 0, x: -15 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: 0.2 + i * 0.1 }}
+                      >
+                        <span className={`text-xs font-semibold ${item.color} uppercase tracking-wider`}>{item.label}</span>
+                        <p className={`text-sm mt-1 ${item.bold ? "text-foreground font-medium" : "text-muted-foreground"}`}>{item.value}</p>
+                      </motion.div>
+                    ))}
                   </div>
 
                   <div className="flex flex-wrap gap-2 mt-6">
-                    {project.tags.map((tag) => (
-                      <span key={tag} className="px-3 py-1 rounded-full text-xs font-medium bg-accent/10 text-accent">
+                    {project.tags.map((tag, tagIndex) => (
+                      <motion.span
+                        key={tag}
+                        className="px-3 py-1 rounded-full text-xs font-medium bg-accent/10 text-accent"
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: 0.4 + tagIndex * 0.05 }}
+                      >
                         {tag}
-                      </span>
+                      </motion.span>
                     ))}
                   </div>
                 </div>
-              </div>
+              </motion.div>
             </ScrollReveal>
           ))}
         </div>
