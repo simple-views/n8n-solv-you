@@ -6,7 +6,7 @@ const FooterSection = () => {
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="text-center md:text-left">
-            <h3 className="text-lg font-bold font-display">Your Name</h3>
+            <h3 className="text-lg font-bold font-display">Ganesh Patil</h3>
             <p className="text-primary-foreground/50 text-sm">Automation Freelancer</p>
           </div>
 
@@ -37,7 +37,7 @@ const FooterSection = () => {
 
         <div className="mt-8 pt-6 border-t border-primary-foreground/10 text-center">
           <p className="text-primary-foreground/30 text-xs">
-            © {new Date().getFullYear()} Your Name. All rights reserved.
+            © {new Date().getFullYear()} Ganesh Patil. All rights reserved.
           </p>
         </div>
       </div>

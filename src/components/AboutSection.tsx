@@ -1,5 +1,5 @@
-import { User } from "lucide-react";
 import ScrollReveal from "./ScrollReveal";
+import ganeshPhoto from "@/assets/ganesh-photo.jpeg";
 
 const AboutSection = () => {
   return (
@@ -7,8 +7,8 @@ const AboutSection = () => {
       <div className="max-w-4xl mx-auto">
         <div className="grid md:grid-cols-[200px_1fr] gap-10 items-start">
           <ScrollReveal>
-            <div className="w-40 h-40 md:w-full md:h-auto md:aspect-square rounded-2xl bg-primary/5 border border-border flex items-center justify-center mx-auto md:mx-0">
-              <User className="h-20 w-20 text-muted-foreground/30" />
+            <div className="w-40 h-40 md:w-full md:h-auto md:aspect-square rounded-2xl overflow-hidden mx-auto md:mx-0">
+              <img src={ganeshPhoto} alt="Ganesh Patil" className="w-full h-full object-cover" />
             </div>
           </ScrollReveal>
 
@@ -16,7 +16,7 @@ const AboutSection = () => {
             <div>
               <span className="text-sm font-semibold text-accent uppercase tracking-wider">About Me</span>
               <h2 className="section-heading mt-3 text-foreground mb-6">
-                Hi, I'm <span className="gradient-text">Your Name</span>
+                Hi, I'm <span className="gradient-text">Ganesh Patil</span>
               </h2>
               <div className="space-y-4 text-muted-foreground leading-relaxed">
                 <p>

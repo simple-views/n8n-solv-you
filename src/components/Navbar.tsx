@@ -32,7 +32,7 @@ const Navbar = () => {
     >
       <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
         <a href="#" className="text-lg font-bold font-display text-primary-foreground">
-          Your<span className="text-accent">Name</span>
+          Ganesh<span className="text-accent">Patil</span>
         </a>
 
         {/* Desktop */}
