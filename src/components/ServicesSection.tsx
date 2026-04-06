@@ -41,7 +41,7 @@ const services = [
       {
         keyword: "Smart Human Handoff",
         detail:
-          "When complex issues arise, AI automatically escalates with a complete conversation summary",
+          "Let AI take care of the repetitive, common queries. Our intelligent n8n workflow ensures that complex issues are immediately routed to your staff with all the context they need to resolve them fast.",
       },
     ] as Feature[],
     videoId: "C2uvwfV37mU",
