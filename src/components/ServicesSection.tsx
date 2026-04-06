@@ -31,6 +31,8 @@ const services = [
 ];
 
 const ServicesSection = () => {
+  const [playingVideo, setPlayingVideo] = useState<string | null>(null);
+
   return (
     <section id="services" className="section-padding bg-background">
       <div className="max-w-6xl mx-auto">
