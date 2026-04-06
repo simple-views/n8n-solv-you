@@ -1,5 +1,6 @@
-import { Mail, Headphones, CheckCircle2 } from "lucide-react";
+import { Mail, Headphones, CheckCircle2, Play } from "lucide-react";
 import { motion } from "framer-motion";
+import { useState } from "react";
 import ScrollReveal from "./ScrollReveal";
 
 const services = [
