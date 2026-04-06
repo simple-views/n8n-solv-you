@@ -1,4 +1,4 @@
-import { Mail, Headphones, CheckCircle2, Play } from "lucide-react";
+import { Mail, Headphones, CheckCircle2, Play, Zap, Shield, Users } from "lucide-react";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import ScrollReveal from "./ScrollReveal";
@@ -6,6 +6,7 @@ import ScrollReveal from "./ScrollReveal";
 interface Feature {
   keyword: string;
   detail: string;
+  icon: typeof Mail;
 }
 
 const services = [
@@ -15,12 +16,14 @@ const services = [
     description:
       "End-to-end email workflow automation that handles your communication on autopilot.",
     features: [
-      { keyword: "Smart Auto-Replies", detail: "Contextual responses based on email content" },
-      { keyword: "Follow-Up Sequences", detail: "Scheduled drip campaigns that nurture leads automatically" },
-      { keyword: "Real-Time Alerts", detail: "Instant notifications so nothing slips through the cracks" },
-      { keyword: "Deep Integrations", detail: "Works with Gmail, Sheets, Forms & more out of the box" },
+      { keyword: "Smart Auto-Replies", detail: "Contextual responses based on email content", icon: Zap },
+      { keyword: "Follow-Up Sequences", detail: "Scheduled drip campaigns that nurture leads automatically", icon: Zap },
+      { keyword: "Real-Time Alerts", detail: "Instant notifications so nothing slips through the cracks", icon: Zap },
+      { keyword: "Deep Integrations", detail: "Works with Gmail, Sheets, Forms & more out of the box", icon: Zap },
     ] as Feature[],
     videoId: undefined as string | undefined,
+    highlight: false,
+    stats: [] as { value: string; label: string }[],
   },
   {
     icon: Headphones,
@@ -32,19 +35,28 @@ const services = [
         keyword: "RAG-Powered Accuracy",
         detail:
           "Unlike basic bots, our AI retrieves real facts from your documents to provide 100% brand-accurate responses",
+        icon: Shield,
       },
       {
         keyword: "Seamless n8n Orchestration",
         detail:
           "Connect CRM, WhatsApp, and Email into one unified business workflow",
+        icon: Zap,
       },
       {
         keyword: "Smart Human Handoff",
         detail:
           "Let AI take care of the repetitive, common queries. Our intelligent n8n workflow ensures that complex issues are immediately routed to your staff with all the context they need to resolve them fast.",
+        icon: Users,
       },
     ] as Feature[],
     videoId: "C2uvwfV37mU",
+    highlight: true,
+    stats: [
+      { value: "80%", label: "Auto-resolved" },
+      { value: "24/7", label: "Availability" },
+      { value: "<2s", label: "Response time" },
+    ],
   },
 ];
 
@@ -73,35 +85,70 @@ const ServicesSection = () => {
           {services.map((service, index) => (
             <ScrollReveal key={service.title} delay={index * 0.15}>
               <motion.div
-                className="relative h-full rounded-2xl border border-border/60 bg-gradient-to-b from-card to-secondary/30 p-8 md:p-10 overflow-hidden transition-shadow duration-300 group"
+                className={`relative h-full rounded-2xl border overflow-hidden transition-shadow duration-300 group ${
+                  service.highlight
+                    ? "border-accent/30 bg-gradient-to-br from-card via-card to-accent/[0.04] p-8 md:p-10"
+                    : "border-border/60 bg-gradient-to-b from-card to-secondary/30 p-8 md:p-10"
+                }`}
                 style={{
-                  boxShadow:
-                    "0 4px 24px -6px hsl(210 100% 50% / 0.06), 0 1px 3px hsl(220 30% 12% / 0.04)",
+                  boxShadow: service.highlight
+                    ? "0 4px 32px -6px hsl(210 100% 50% / 0.1), 0 1px 3px hsl(220 30% 12% / 0.04)"
+                    : "0 4px 24px -6px hsl(210 100% 50% / 0.06), 0 1px 3px hsl(220 30% 12% / 0.04)",
                 }}
                 whileHover={{
                   y: -6,
-                  boxShadow:
-                    "0 20px 50px -12px hsl(210 100% 50% / 0.15), 0 4px 12px hsl(220 30% 12% / 0.06)",
+                  boxShadow: service.highlight
+                    ? "0 20px 60px -12px hsl(210 100% 50% / 0.22), 0 4px 16px hsl(220 30% 12% / 0.06)"
+                    : "0 20px 50px -12px hsl(210 100% 50% / 0.15), 0 4px 12px hsl(220 30% 12% / 0.06)",
                 }}
                 transition={{ duration: 0.35, ease: "easeOut" }}
               >
-                {/* Top accent bar */}
+                {/* Top accent bar - wider & animated glow for highlight */}
                 <motion.div
-                  className="absolute top-0 left-0 h-1 rounded-t-2xl bg-gradient-to-r from-accent via-accent/70 to-accent/30"
+                  className={`absolute top-0 left-0 rounded-t-2xl bg-gradient-to-r from-accent via-accent/70 to-accent/30 ${
+                    service.highlight ? "h-1.5" : "h-1"
+                  }`}
                   initial={{ width: "0%" }}
                   whileInView={{ width: "100%" }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.8, delay: index * 0.2 }}
                 />
 
-                {/* Icon */}
-                <motion.div
-                  className="w-16 h-16 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center mb-8 group-hover:bg-accent/15 transition-colors duration-300"
-                  whileHover={{ scale: 1.08, rotate: -3 }}
-                  transition={{ type: "spring", stiffness: 300 }}
-                >
-                  <service.icon className="h-8 w-8 text-accent" strokeWidth={1.8} />
-                </motion.div>
+                {/* Floating glow orb for highlight card */}
+                {service.highlight && (
+                  <motion.div
+                    className="absolute -top-20 -right-20 w-48 h-48 rounded-full bg-accent/[0.06] blur-3xl pointer-events-none"
+                    animate={{ scale: [1, 1.2, 1], opacity: [0.4, 0.7, 0.4] }}
+                    transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                  />
+                )}
+
+                {/* Icon + Badge row */}
+                <div className="flex items-center justify-between mb-8">
+                  <motion.div
+                    className={`w-16 h-16 rounded-2xl flex items-center justify-center transition-colors duration-300 ${
+                      service.highlight
+                        ? "bg-accent/15 border border-accent/30 group-hover:bg-accent/20"
+                        : "bg-accent/10 border border-accent/20 group-hover:bg-accent/15"
+                    }`}
+                    whileHover={{ scale: 1.08, rotate: -3 }}
+                    transition={{ type: "spring", stiffness: 300 }}
+                  >
+                    <service.icon className="h-8 w-8 text-accent" strokeWidth={1.8} />
+                  </motion.div>
+
+                  {service.highlight && (
+                    <motion.span
+                      className="text-xs font-semibold text-accent bg-accent/10 border border-accent/20 px-3 py-1 rounded-full"
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.4 }}
+                    >
+                      ⚡ Most Popular
+                    </motion.span>
+                  )}
+                </div>
 
                 {/* Title */}
                 <h3 className="text-2xl md:text-[1.65rem] font-bold text-foreground mb-3 tracking-tight">
@@ -109,23 +156,54 @@ const ServicesSection = () => {
                 </h3>
 
                 {/* Description */}
-                <p className="text-muted-foreground mb-8 leading-relaxed text-[0.95rem]">
+                <p className="text-muted-foreground mb-6 leading-relaxed text-[0.95rem]">
                   {service.description}
                 </p>
+
+                {/* Stats Row for highlight card */}
+                {service.stats.length > 0 && (
+                  <motion.div
+                    className="grid grid-cols-3 gap-3 mb-8 p-4 rounded-xl bg-accent/[0.04] border border-accent/10"
+                    initial={{ opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.3 }}
+                  >
+                    {service.stats.map((stat, sIndex) => (
+                      <motion.div
+                        key={stat.label}
+                        className="text-center"
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: 0.4 + sIndex * 0.1 }}
+                      >
+                        <div className="text-xl md:text-2xl font-bold text-accent">{stat.value}</div>
+                        <div className="text-xs text-muted-foreground mt-0.5">{stat.label}</div>
+                      </motion.div>
+                    ))}
+                  </motion.div>
+                )}
 
                 {/* Features */}
                 <ul className="space-y-5">
                   {service.features.map((feature, fIndex) => (
                     <motion.li
                       key={feature.keyword}
-                      className="flex items-start gap-3"
+                      className={`flex items-start gap-3 p-3 rounded-xl transition-colors duration-200 ${
+                        service.highlight ? "hover:bg-accent/[0.04]" : ""
+                      }`}
                       initial={{ opacity: 0, x: -12 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
-                      transition={{ delay: 0.3 + fIndex * 0.1 }}
+                      transition={{ delay: 0.3 + fIndex * 0.12 }}
                     >
-                      <div className="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full bg-accent/10 flex items-center justify-center">
-                        <CheckCircle2 className="h-4 w-4 text-accent" strokeWidth={2.5} />
+                      <div className={`mt-0.5 flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center ${
+                        service.highlight
+                          ? "bg-accent/10 border border-accent/20"
+                          : "bg-accent/10"
+                      }`}>
+                        <feature.icon className="h-4 w-4 text-accent" strokeWidth={2.2} />
                       </div>
                       <div>
                         <span className="font-semibold text-foreground text-sm">
@@ -142,7 +220,7 @@ const ServicesSection = () => {
                 {/* Video */}
                 {service.videoId && (
                   <motion.div
-                    className="mt-8 rounded-xl overflow-hidden border border-border/40"
+                    className="mt-8 rounded-xl overflow-hidden border border-accent/20 shadow-sm"
                     initial={{ opacity: 0, y: 10 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -173,12 +251,14 @@ const ServicesSection = () => {
                             className="w-16 h-16 rounded-full bg-accent flex items-center justify-center shadow-lg"
                             whileHover={{ scale: 1.15 }}
                             whileTap={{ scale: 0.95 }}
+                            animate={{ boxShadow: ["0 0 0 0 hsl(210 100% 50% / 0.3)", "0 0 0 12px hsl(210 100% 50% / 0)", "0 0 0 0 hsl(210 100% 50% / 0.3)"] }}
+                            transition={{ duration: 2, repeat: Infinity }}
                           >
                             <Play className="h-7 w-7 text-accent-foreground ml-1" fill="currentColor" />
                           </motion.div>
                         </div>
                         <span className="absolute bottom-3 left-3 text-xs font-medium text-foreground bg-background/80 px-3 py-1 rounded-full backdrop-blur-sm">
-                          Watch Demo
+                          ▶ Watch Demo
                         </span>
                       </button>
                     )}
