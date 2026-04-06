@@ -1,5 +1,6 @@
-import { Mail, Headphones, CheckCircle2 } from "lucide-react";
+import { Mail, Headphones, CheckCircle2, Play } from "lucide-react";
 import { motion } from "framer-motion";
+import { useState } from "react";
 import ScrollReveal from "./ScrollReveal";
 
 const services = [
@@ -13,6 +14,7 @@ const services = [
       "Real-time notifications & alerts",
       "Integration with Gmail, Sheets, Forms & more",
     ],
+    videoId: undefined as string | undefined,
   },
   {
     icon: Headphones,
@@ -24,10 +26,13 @@ const services = [
       "Customer message tracking & history",
       "Status notifications to customers",
     ],
+    videoId: "C2uvwfV37mU",
   },
 ];
 
 const ServicesSection = () => {
+  const [playingVideo, setPlayingVideo] = useState<string | null>(null);
+
   return (
     <section id="services" className="section-padding bg-background">
       <div className="max-w-6xl mx-auto">
@@ -81,6 +86,51 @@ const ServicesSection = () => {
                     </motion.li>
                   ))}
                 </ul>
+
+                {service.videoId && (
+                  <motion.div
+                    className="mt-6 rounded-xl overflow-hidden border border-border/50"
+                    initial={{ opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.5 }}
+                  >
+                    {playingVideo === service.videoId ? (
+                      <div className="relative w-full" style={{ paddingBottom: "56.25%" }}>
+                        <iframe
+                          className="absolute inset-0 w-full h-full"
+                          src={`https://www.youtube.com/embed/${service.videoId}?autoplay=1`}
+                          title={service.title}
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowFullScreen
+                        />
+                      </div>
+                    ) : (
+                      <button
+                        onClick={() => setPlayingVideo(service.videoId!)}
+                        className="relative w-full group/video cursor-pointer"
+                      >
+                        <img
+                          src={`https://img.youtube.com/vi/${service.videoId}/hqdefault.jpg`}
+                          alt={`${service.title} demo video`}
+                          className="w-full aspect-video object-cover"
+                        />
+                        <div className="absolute inset-0 bg-background/40 flex items-center justify-center group-hover/video:bg-background/20 transition-colors duration-300">
+                          <motion.div
+                            className="w-16 h-16 rounded-full bg-accent flex items-center justify-center shadow-lg"
+                            whileHover={{ scale: 1.15 }}
+                            whileTap={{ scale: 0.95 }}
+                          >
+                            <Play className="h-7 w-7 text-accent-foreground ml-1" fill="currentColor" />
+                          </motion.div>
+                        </div>
+                        <span className="absolute bottom-3 left-3 text-xs font-medium text-foreground bg-background/80 px-3 py-1 rounded-full">
+                          Watch Demo
+                        </span>
+                      </button>
+                    )}
+                  </motion.div>
+                )}
               </motion.div>
             </ScrollReveal>
           ))}
