@@ -18,13 +18,12 @@ const services = [
   },
   {
     icon: Headphones,
-    title: "Customer Support Automation",
-    description: "A complete support system that ensures no customer query goes unanswered.",
+    title: "Your 24/7 AI Support Expert",
+    description: "Stop losing customers to slow response times. Our RAG-powered system delivers instant, factual answers from your own knowledge base, resolving 80% of queries without human intervention.",
     features: [
-      "Automatic ticket creation from emails",
-      "Intelligent query routing",
-      "Customer message tracking & history",
-      "Status notifications to customers",
+      "RAG-Powered Accuracy — Unlike basic bots, our AI retrieves real facts from your documents to provide 100% brand-accurate answers.",
+      "Seamless n8n Orchestration — We connect your support directly to your CRM, WhatsApp, and Email for a unified business workflow.",
+      "Smart Human Handoff — When a complex issue arises, the AI flawlessly escalates the ticket to your team with a full summary of the context.",
     ],
     videoId: "C2uvwfV37mU",
   },
