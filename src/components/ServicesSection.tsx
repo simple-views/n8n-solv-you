@@ -14,6 +14,7 @@ const services = [
       "Real-time notifications & alerts",
       "Integration with Gmail, Sheets, Forms & more",
     ],
+    videoId: undefined as string | undefined,
   },
   {
     icon: Headphones,
@@ -25,6 +26,7 @@ const services = [
       "Customer message tracking & history",
       "Status notifications to customers",
     ],
+    videoId: "C2uvwfV37mU",
   },
 ];
 
