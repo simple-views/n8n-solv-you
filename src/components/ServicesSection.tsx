@@ -96,7 +96,7 @@ const ServicesSection = () => {
               Services
             </span>
             <h2 className="section-heading mt-3 text-foreground">
-              What I Can Do for You
+              AI-Powered Support System
             </h2>
             <p className="section-subheading mt-4 mx-auto">
               Two core services designed to eliminate manual work and keep your
