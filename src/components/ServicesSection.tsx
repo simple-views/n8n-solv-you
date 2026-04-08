@@ -79,7 +79,7 @@ const services = [
     stats: [
       { value: "80%", label: "Auto-resolved" },
       { value: "24/7", label: "Availability" },
-      { value: "<2s", label: "Response time" },
+      { value: "Zero", label: "Wait Time" },
     ],
   },
 ];
