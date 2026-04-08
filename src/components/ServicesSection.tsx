@@ -1,4 +1,4 @@
-import { Mail, Headphones, CheckCircle2, Play, Zap, Shield, Users } from "lucide-react";
+import { Mail, Headphones, Play, Zap, Shield, Users, Brain, Bell, FileEdit, ArrowUpDown } from "lucide-react";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import ScrollReveal from "./ScrollReveal";
@@ -12,18 +12,42 @@ interface Feature {
 const services = [
   {
     icon: Mail,
-    title: "Email Automation",
+    title: "Smart Email Automation",
     description:
-      "End-to-end email workflow automation that handles your communication on autopilot.",
+      "Stop letting your inbox control your day. Our AI-powered system automatically reads, sorts, and takes action on every email — ensuring your customers get instant answers while your team only focuses on high-value work.",
     features: [
-      { keyword: "Smart Auto-Replies", detail: "Contextual responses based on email content", icon: Zap },
-      { keyword: "Follow-Up Sequences", detail: "Scheduled drip campaigns that nurture leads automatically", icon: Zap },
-      { keyword: "Real-Time Alerts", detail: "Instant notifications so nothing slips through the cracks", icon: Zap },
-      { keyword: "Deep Integrations", detail: "Works with Gmail, Sheets, Forms & more out of the box", icon: Zap },
+      {
+        keyword: "Intelligent Department Sorting",
+        detail:
+          "The system instantly identifies the \"intent\" of every email — separating routine questions, new sales leads, and urgent problems. No more manual sorting; every message reaches the right person in seconds.",
+        icon: ArrowUpDown,
+      },
+      {
+        keyword: "Instant \"Always-On\" Replies",
+        detail:
+          "For common customer queries, the AI uses your specific business knowledge to send a professional, accurate response immediately. Your business stays active 24/7, even when your team is away.",
+        icon: Brain,
+      },
+      {
+        keyword: "Real-Time Team Notifications",
+        detail:
+          "Important updates like new sales inquiries or billing issues are instantly flagged and sent to your team via Slack or Email. You never miss a lead or a payment because of a \"messy inbox.\"",
+        icon: Bell,
+      },
+      {
+        keyword: "Smart Crisis Drafting",
+        detail:
+          "For complex or high-priority issues, the AI doesn't just wait — it prepares a ready-to-send draft based on the context. You skip the research and typing; you only review and give the final click.",
+        icon: FileEdit,
+      },
     ] as Feature[],
     videoId: undefined as string | undefined,
-    highlight: false,
-    stats: [] as { value: string; label: string }[],
+    highlight: true,
+    stats: [
+      { value: "100%", label: "Emails sorted" },
+      { value: "24/7", label: "Auto-replies" },
+      { value: "<5s", label: "Response time" },
+    ],
   },
   {
     icon: Headphones,
