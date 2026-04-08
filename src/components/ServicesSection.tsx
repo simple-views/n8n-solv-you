@@ -51,7 +51,7 @@ const services = [
   },
   {
     icon: Headphones,
-    title: "Your 24/7 AI Support Expert",
+    title: "AI-Powered Support System",
     description:
       "Nowadays, customers don't like to wait. A slow reply often means a lost sale. Our AI handles 80% of common questions instantly using your business data. For complex cases, it alerts your team immediately—so you get the speed of AI with the trust of your human team.",
     features: [
