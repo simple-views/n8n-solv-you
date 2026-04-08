@@ -77,9 +77,9 @@ const services = [
     videoId: "C2uvwfV37mU",
     highlight: true,
     stats: [
-      { value: "80%", label: "Auto-resolved" },
+      { value: "Instant", label: "Responses" },
       { value: "24/7", label: "Availability" },
-      { value: "Zero", label: "Wait Time" },
+      { value: "Zero", label: "Customers Left Waiting" },
     ],
   },
 ];
