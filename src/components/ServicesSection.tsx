@@ -53,7 +53,7 @@ const services = [
     icon: Headphones,
     title: "Your 24/7 AI Support Expert",
     description:
-      "Stop losing customers due to slow response times. Our RAG-powered AI delivers instant, factual answers from your knowledge base — resolving up to 80% of queries automatically.",
+      "Nowadays, customers don't like to wait. A slow reply often means a lost sale. Our AI handles 80% of common questions instantly using your business data. For complex cases, it alerts your team immediately—so you get the speed of AI with the trust of your human team.",
     features: [
       {
         keyword: "RAG-Powered Accuracy",
@@ -77,9 +77,9 @@ const services = [
     videoId: "C2uvwfV37mU",
     highlight: true,
     stats: [
-      { value: "80%", label: "Auto-resolved" },
+      { value: "Instant", label: "Responses" },
       { value: "24/7", label: "Availability" },
-      { value: "Zero", label: "Wait Time" },
+      { value: "Zero", label: "Customers Left Waiting" },
     ],
   },
 ];
