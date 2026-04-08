@@ -44,9 +44,9 @@ const services = [
     videoId: undefined as string | undefined,
     highlight: true,
     stats: [
-      { value: "100%", label: "Emails sorted" },
-      { value: "24/7", label: "Auto-replies" },
-      { value: "<5s", label: "Response time" },
+      { value: "100%", label: "Emails Sorted" },
+      { value: "24/7", label: "Processing" },
+      { value: "Zero", label: "Backlog" },
     ],
   },
   {
@@ -79,7 +79,7 @@ const services = [
     stats: [
       { value: "80%", label: "Auto-resolved" },
       { value: "24/7", label: "Availability" },
-      { value: "<2s", label: "Response time" },
+      { value: "Zero", label: "Wait Time" },
     ],
   },
 ];
