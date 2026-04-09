@@ -63,7 +63,7 @@ const services: ServiceData[] = [
     icon: Headphones,
     title: "AI-Powered Support System",
     description:
-      "Our RAG-powered AI delivers instant, factual answers from your knowledge base — resolving up to 80% of queries automatically with human handoff for the rest.",
+      "Our RAG-powered AI delivers instant, factual answers 24/7. Our system resolves most queries automatically, with a seamless handoff to your team whenever a human touch is needed.",
     features: [
       {
         keyword: "RAG-Powered Accuracy",
