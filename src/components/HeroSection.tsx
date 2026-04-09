@@ -1,178 +1,207 @@
-import { motion, useMotionValue, useTransform, animate } from "framer-motion";
-import { ArrowRight, Calendar } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { useEffect, useRef, useState } from "react";
+import { Calendar, ChevronDown } from "lucide-react";
 
-const AnimatedCounter = ({ target, label }: { target: string; label: string }) => {
-  const numericPart = parseInt(target);
-  const suffix = target.replace(/\d+/, "");
-  const [count, setCount] = useState(0);
-  const ref = useRef<HTMLDivElement>(null);
-  const hasAnimated = useRef(false);
+/* ── Typewriter Hook ── */
+const useTypewriter = (text: string, speed = 30) => {
+  const [displayed, setDisplayed] = useState("");
+  const [done, setDone] = useState(false);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !hasAnimated.current) {
-          hasAnimated.current = true;
-          const duration = 1500;
-          const start = performance.now();
-          const step = (now: number) => {
-            const progress = Math.min((now - start) / duration, 1);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            setCount(Math.floor(eased * numericPart));
-            if (progress < 1) requestAnimationFrame(step);
-          };
-          requestAnimationFrame(step);
-        }
-      },
-      { threshold: 0.5 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [numericPart]);
+    let i = 0;
+    const id = setInterval(() => {
+      i++;
+      setDisplayed(text.slice(0, i));
+      if (i >= text.length) {
+        clearInterval(id);
+        setDone(true);
+      }
+    }, speed);
+    return () => clearInterval(id);
+  }, [text, speed]);
 
+  return { displayed, done };
+};
+
+/* ── Workflow Card ── */
+const WorkflowCard = () => {
   return (
-    <div ref={ref}>
-      <div className="text-2xl md:text-3xl font-bold text-accent tabular-nums">
-        {count}{suffix}
+    <div
+      className="workflow-card hidden lg:block relative"
+      style={{
+        background: "rgba(255,255,255,0.04)",
+        border: "1px solid rgba(255,255,255,0.10)",
+        backdropFilter: "blur(16px)",
+        WebkitBackdropFilter: "blur(16px)",
+        borderRadius: "16px",
+        padding: "20px 24px",
+        borderLeft: "3px solid #6366F1",
+        maxWidth: "320px",
+        width: "100%",
+      }}
+    >
+      {/* Glow on left border */}
+      <div
+        className="absolute left-0 top-4 bottom-4 w-[3px] rounded-full animate-pulse-glow"
+        style={{ background: "#6366F1", boxShadow: "0 0 12px rgba(99,102,241,0.6)" }}
+      />
+
+      <div className="flex items-center gap-2 mb-3">
+        <span className="text-base">⚡</span>
+        <span className="text-sm font-semibold" style={{ color: "#F8FAFC" }}>
+          Latest Automation
+        </span>
       </div>
-      <div className="text-sm text-primary-foreground/50">{label}</div>
+      <p className="text-xs mb-4" style={{ color: "#94A3B8" }}>
+        Email → Classify → Reply
+      </p>
+
+      <div
+        className="w-full mb-3"
+        style={{ height: "1px", background: "rgba(255,255,255,0.08)" }}
+      />
+
+      {/* Animated Nodes */}
+      <div className="flex items-center gap-3 mb-3">
+        <div className="flex items-center gap-1">
+          <span className="workflow-node node-1 inline-block rounded-full" style={{ width: 12, height: 12 }} />
+          <span className="text-xs" style={{ color: "#94A3B8" }}>Node 1</span>
+        </div>
+        <span className="text-xs" style={{ color: "rgba(255,255,255,0.2)" }}>→</span>
+        <div className="flex items-center gap-1">
+          <span className="workflow-node node-2 inline-block rounded-full" style={{ width: 12, height: 12 }} />
+          <span className="text-xs" style={{ color: "#94A3B8" }}>Node 2</span>
+        </div>
+        <span className="text-xs" style={{ color: "rgba(255,255,255,0.2)" }}>→</span>
+        <span className="workflow-check text-sm">✓</span>
+      </div>
+
+      <p className="text-xs" style={{ color: "#6366F1" }}>
+        Running workflow...
+      </p>
     </div>
   );
 };
 
-const FloatingParticle = ({ delay, x, y, size }: { delay: number; x: string; y: string; size: number }) => (
-  <motion.div
-    className="absolute rounded-full bg-accent/20"
-    style={{ left: x, top: y, width: size, height: size }}
-    animate={{
-      y: [0, -20, 0],
-      opacity: [0.2, 0.5, 0.2],
-      scale: [1, 1.2, 1],
-    }}
-    transition={{
-      duration: 4,
-      delay,
-      repeat: Infinity,
-      ease: "easeInOut",
-    }}
-  />
-);
-
+/* ── Hero Section ── */
 const HeroSection = () => {
-  const words = ["Email & Support", "Repetitive Tasks", "Customer Queries"];
-  const [currentWord, setCurrentWord] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentWord((prev) => (prev + 1) % words.length);
-    }, 3000);
-    return () => clearInterval(interval);
-  }, []);
+  const subtext =
+    "I design AI-powered automation workflows that handle emails, queries, and repetitive tasks — so you wake up to work already done.";
+  const { displayed, done } = useTypewriter(subtext, 25);
 
   return (
-    <section className="relative min-h-screen flex items-center hero-gradient overflow-hidden">
-      <div className="absolute inset-0 grid-pattern opacity-40" />
-
-      {/* Animated glow that moves */}
-      <motion.div
-        className="absolute w-[600px] h-[600px] rounded-full bg-accent/5 blur-[120px]"
-        animate={{
-          x: ["-50%", "-40%", "-60%", "-50%"],
-          y: ["-30%", "-20%", "-40%", "-30%"],
+    <section
+      className="relative min-h-screen flex items-center overflow-hidden"
+      style={{ background: "#0A0F1E" }}
+    >
+      {/* Dot grid background */}
+      <div className="absolute inset-0 hero-dot-grid" />
+      {/* Radial fade overlay */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse at center, transparent 30%, #0A0F1E 75%)",
         }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-        style={{ top: "30%", left: "50%" }}
       />
 
-      {/* Floating particles */}
-      <FloatingParticle delay={0} x="10%" y="20%" size={6} />
-      <FloatingParticle delay={1} x="80%" y="30%" size={4} />
-      <FloatingParticle delay={2} x="60%" y="70%" size={8} />
-      <FloatingParticle delay={0.5} x="25%" y="60%" size={5} />
-      <FloatingParticle delay={1.5} x="75%" y="80%" size={3} />
-      <FloatingParticle delay={3} x="40%" y="15%" size={7} />
-
-      <div className="relative z-10 w-full section-padding pt-28 pb-20">
-        <div className="max-w-4xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-          >
-            <motion.span
-              className="inline-block px-4 py-1.5 rounded-full text-sm font-medium bg-accent/10 text-accent border border-accent/20 mb-6"
-              animate={{ boxShadow: ["0 0 0px hsl(210 100% 50% / 0)", "0 0 20px hsl(210 100% 50% / 0.15)", "0 0 0px hsl(210 100% 50% / 0)"] }}
-              transition={{ duration: 3, repeat: Infinity }}
+      <div className="relative z-10 w-full px-6 md:px-12 lg:px-20 xl:px-32 pt-28 pb-20">
+        <div className="max-w-6xl mx-auto flex flex-col lg:flex-row items-center lg:items-start gap-12 lg:gap-16">
+          {/* Left Column */}
+          <div className="flex-[3] text-center lg:text-left">
+            {/* Badge */}
+            <div
+              className="inline-flex items-center gap-2 mb-6"
+              style={{
+                border: "1px solid rgba(99,102,241,0.5)",
+                background: "rgba(99,102,241,0.1)",
+                borderRadius: "999px",
+                padding: "4px 14px",
+                fontSize: "13px",
+                color: "#818CF8",
+              }}
             >
-              Automation Consultant
-            </motion.span>
-          </motion.div>
+              <span className="badge-pulse-dot inline-block rounded-full" style={{ width: 8, height: 8, background: "#6366F1" }} />
+              AI Automation Builder
+            </div>
 
-          <motion.h1
-            className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold font-display text-primary-foreground leading-[1.1] mb-6"
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
-          >
-            I Automate Your{" "}
-            <span className="gradient-text relative inline-block min-w-[200px]">
-              <motion.span
-                key={currentWord}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.4 }}
+            {/* Headline */}
+            <h1
+              className="font-display font-extrabold leading-[1.1] mb-6"
+              style={{ fontSize: "clamp(38px, 5vw, 64px)" }}
+            >
+              <span style={{ color: "#F8FAFC" }}>Your Business Runs</span>
+              <br />
+              <span
+                className="inline-block"
+                style={{
+                  background: "linear-gradient(135deg, #2563EB, #A78BFA)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                  backgroundClip: "text",
+                }}
               >
-                {words[currentWord]}
-              </motion.span>
-            </span>
-            <br />So You Focus on Growth
-          </motion.h1>
+                Without You
+              </span>
+              <br />
+              <span style={{ color: "#F8FAFC" }}>Lifting a Finger.</span>
+            </h1>
 
-          <motion.p
-            className="text-lg md:text-xl text-primary-foreground/60 max-w-2xl mb-10 leading-relaxed"
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-          >
-            Stop wasting hours on repetitive emails and missed customer queries.
-            I build custom automation workflows that save time, reduce errors, and keep your business running smoothly — without expensive SaaS tools.
-          </motion.p>
+            {/* Subheadline with typewriter */}
+            <p
+              className="mb-10"
+              style={{
+                fontSize: "17px",
+                color: "#94A3B8",
+                maxWidth: "520px",
+                lineHeight: 1.7,
+                minHeight: "5em",
+              }}
+            >
+              {displayed}
+              {!done && (
+                <span
+                  className="inline-block w-[2px] h-[1em] ml-0.5 align-text-bottom animate-blink"
+                  style={{ background: "#6366F1" }}
+                />
+              )}
+            </p>
 
-          <motion.div
-            className="flex flex-col sm:flex-row gap-4"
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
-          >
-            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
-              <Button size="lg" className="cta-gradient text-accent-foreground border-0 px-8 py-6 text-base font-semibold hover:opacity-90 transition-opacity">
-                <Calendar className="mr-2 h-5 w-5" />
-                Book Free Consultation
-              </Button>
-            </motion.div>
-            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
-              <Button size="lg" variant="outline" className="border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/10 px-8 py-6 text-base">
-                View Services
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </motion.div>
-          </motion.div>
+            {/* CTA */}
+            <div className="flex flex-col items-center lg:items-start gap-3">
+              <a
+                href="#"
+                className="hero-cta-btn inline-flex items-center gap-2 font-semibold transition-all duration-250"
+                style={{
+                  background: "linear-gradient(135deg, #2563EB, #6366F1)",
+                  color: "#F8FAFC",
+                  padding: "14px 28px",
+                  borderRadius: "10px",
+                  fontSize: "16px",
+                }}
+              >
+                <Calendar className="h-5 w-5" />
+                Book a Free Strategy Call →
+              </a>
+              <span style={{ fontSize: "12px", color: "#94A3B8" }}>
+                No pitch. Just a real conversation about your workflow.
+              </span>
+            </div>
+          </div>
 
-          {/* Animated Stats */}
-          <motion.div
-            className="mt-16 flex flex-wrap gap-10"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-          >
-            <AnimatedCounter target="50+" label="Workflows Built" />
-            <AnimatedCounter target="200+" label="Hours Saved Monthly" />
-            <AnimatedCounter target="100%" label="Custom Solutions" />
-          </motion.div>
+          {/* Right Column */}
+          <div className="flex-[2] flex justify-center lg:justify-end lg:pt-12">
+            <WorkflowCard />
+          </div>
         </div>
+      </div>
+
+      {/* Scroll Cue */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 z-10">
+        <ChevronDown
+          className="h-5 w-5 animate-scroll-bounce"
+          style={{ color: "#94A3B8" }}
+        />
+        <span style={{ fontSize: "12px", color: "#94A3B8" }}>See my work</span>
       </div>
     </section>
   );
