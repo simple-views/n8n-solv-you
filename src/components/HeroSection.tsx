@@ -102,11 +102,32 @@ const HeroSection = () => {
             transition={{ duration: 0.6, ease: "easeOut" }}
           >
             <motion.span
-              className="inline-block px-4 py-1.5 rounded-full text-sm font-medium bg-accent/10 text-accent border border-accent/20 mb-6"
-              animate={{ boxShadow: ["0 0 0px hsl(210 100% 50% / 0)", "0 0 20px hsl(210 100% 50% / 0.15)", "0 0 0px hsl(210 100% 50% / 0)"] }}
+              className="inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm font-semibold mb-6 border border-accent/25 backdrop-blur-md"
+              style={{
+                background: "linear-gradient(135deg, hsl(var(--accent) / 0.12), hsl(var(--accent) / 0.04))",
+              }}
+              animate={{
+                boxShadow: [
+                  "0 0 0px hsl(210 100% 50% / 0), inset 0 0 0px hsl(210 100% 50% / 0)",
+                  "0 0 24px hsl(210 100% 50% / 0.18), inset 0 0 12px hsl(210 100% 50% / 0.06)",
+                  "0 0 0px hsl(210 100% 50% / 0), inset 0 0 0px hsl(210 100% 50% / 0)",
+                ],
+              }}
               transition={{ duration: 3, repeat: Infinity }}
             >
-              AI Automation Builder
+              <motion.span
+                className="relative flex h-2 w-2"
+              >
+                <motion.span
+                  className="absolute inline-flex h-full w-full rounded-full bg-accent"
+                  animate={{ scale: [1, 2, 1], opacity: [0.75, 0, 0.75] }}
+                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
+              </motion.span>
+              <span className="bg-gradient-to-r from-accent to-accent/70 bg-clip-text text-transparent tracking-wide">
+                AI Automation Builder
+              </span>
             </motion.span>
           </motion.div>
 
