@@ -106,7 +106,7 @@ const HeroSection = () => {
               animate={{ boxShadow: ["0 0 0px hsl(210 100% 50% / 0)", "0 0 20px hsl(210 100% 50% / 0.15)", "0 0 0px hsl(210 100% 50% / 0)"] }}
               transition={{ duration: 3, repeat: Infinity }}
             >
-              Automation Consultant
+              AI Automation Builder
             </motion.span>
           </motion.div>
 
@@ -142,35 +142,25 @@ const HeroSection = () => {
           </motion.p>
 
           <motion.div
-            className="flex flex-col sm:flex-row gap-4"
+            className="flex flex-col items-start gap-3"
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
           >
             <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
-              <Button size="lg" className="cta-gradient text-accent-foreground border-0 px-8 py-6 text-base font-semibold hover:opacity-90 transition-opacity">
+              <Button
+                size="lg"
+                className="border-0 px-7 py-3.5 text-base font-semibold text-white rounded-[10px] transition-all duration-[250ms] ease-in-out hover:shadow-[0_0_28px_rgba(99,102,241,0.5)]"
+                style={{ background: "linear-gradient(135deg, #2563EB, #6366F1)" }}
+              >
                 <Calendar className="mr-2 h-5 w-5" />
-                Book Free Consultation
-              </Button>
-            </motion.div>
-            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
-              <Button size="lg" variant="outline" className="border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/10 px-8 py-6 text-base">
-                View Services
+                Book a Free Strategy Call
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </motion.div>
-          </motion.div>
-
-          {/* Animated Stats */}
-          <motion.div
-            className="mt-16 flex flex-wrap gap-10"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-          >
-            <AnimatedCounter target="50+" label="Workflows Built" />
-            <AnimatedCounter target="200+" label="Hours Saved Monthly" />
-            <AnimatedCounter target="100%" label="Custom Solutions" />
+            <p className="text-xs text-primary-foreground/40">
+              No pitch. Just a real conversation about your workflow.
+            </p>
           </motion.div>
         </div>
       </div>
