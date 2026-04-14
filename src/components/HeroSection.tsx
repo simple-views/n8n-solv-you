@@ -72,7 +72,7 @@ const HeroSection = () => {
   }, []);
 
   return (
-    <section className="relative min-h-screen flex items-center hero-gradient overflow-hidden">
+    <section className="relative min-h-screen flex items-center overflow-hidden" style={{ background: "#020617" }}>
       <div className="absolute inset-0 grid-pattern opacity-40" />
 
       {/* Animated glow that moves */}
