@@ -9,13 +9,22 @@ import AboutSection from "@/components/AboutSection";
 import CTASection from "@/components/CTASection";
 import FooterSection from "@/components/FooterSection";
 
-const SectionDivider = ({ from = "transparent", to = "transparent", accent = "rgba(14,165,233,0.08)" }: { from?: string; to?: string; accent?: string }) => (
-  <div className="relative h-24 md:h-32 overflow-hidden" style={{ background: from }}>
-    <div className="absolute inset-0" style={{ background: `linear-gradient(to bottom, ${from}, ${to})` }} />
+const SectionDivider = ({ accent = "rgba(14,165,233,0.08)", lineColor = "rgba(14,165,233,0.3)" }: { accent?: string; lineColor?: string }) => (
+  <div className="relative h-16 md:h-24 overflow-hidden" style={{ background: "#020617" }}>
+    {/* Central glow */}
     <div
-      className="absolute left-1/2 -translate-x-1/2 bottom-0 w-[600px] h-[200px] rounded-full blur-3xl"
+      className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-[800px] h-[120px] rounded-full blur-3xl"
       style={{ background: `radial-gradient(ellipse, ${accent}, transparent 70%)` }}
     />
+    {/* Thin horizontal glowing line */}
+    <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-full max-w-4xl h-[1px] px-20">
+      <div
+        className="w-full h-full"
+        style={{
+          background: `linear-gradient(90deg, transparent, ${lineColor}, transparent)`,
+        }}
+      />
+    </div>
   </div>
 );
 
