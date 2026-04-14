@@ -34,21 +34,18 @@ const Index = () => {
       <Navbar />
       <HeroSection />
       <SectionDivider
-        from="transparent"
-        to="#020617"
         accent="rgba(249,115,22,0.06)"
+        lineColor="rgba(249,115,22,0.25)"
       />
       <ProblemsSection />
       <SectionDivider
-        from="#020617"
-        to="#020617"
         accent="rgba(14,165,233,0.08)"
+        lineColor="rgba(14,165,233,0.3)"
       />
       <SolutionSection />
       <SectionDivider
-        from="#020617"
-        to="#020617"
         accent="rgba(14,165,233,0.06)"
+        lineColor="rgba(14,165,233,0.2)"
       />
       <ServicesSection />
       <WorkflowSection />
