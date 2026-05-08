@@ -102,7 +102,7 @@ const AboutSection = () => {
             </span>
           </div>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight" style={{ fontFamily: "'Manrope', sans-serif" }}>
-            About <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-500">The Architect</span>
+            About <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-500">The Builder</span>
           </h2>
         </motion.div>
 
@@ -118,7 +118,7 @@ const AboutSection = () => {
           >
             <img
               src={ganeshPhoto}
-              alt="Ganesh Patil — n8n Architect"
+              alt="Ganesh Patil — AI Automation Builder"
               className="absolute inset-0 w-full h-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#020617] via-[#020617]/40 to-transparent" />
@@ -142,7 +142,7 @@ const AboutSection = () => {
                   <h3 className="text-xl md:text-2xl font-bold text-white leading-tight" style={{ fontFamily: "'Manrope', sans-serif" }}>
                     Ganesh Patil
                   </h3>
-                  <p className="text-cyan-300/90 text-sm mt-0.5">// The n8n Architect</p>
+                  <p className="text-cyan-300/90 text-sm mt-0.5">// AI Automation Builder</p>
                 </div>
                 <div className="w-10 h-10 rounded-lg border border-cyan-400/40 bg-cyan-500/10 flex items-center justify-center shrink-0">
                   <Cpu className="w-5 h-5 text-cyan-300" />
