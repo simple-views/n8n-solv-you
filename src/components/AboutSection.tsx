@@ -128,7 +128,7 @@ const AboutSection = () => {
             <div className="absolute top-5 left-5 flex items-center gap-2 px-3 py-1.5 rounded-md border border-emerald-500/30 bg-black/40 backdrop-blur-md">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               <span className="text-[10px] uppercase tracking-widest text-emerald-300" style={{ fontFamily: "'Manrope', sans-serif" }}>
-                online · workflow active
+                Available for Projects
               </span>
             </div>
 
@@ -137,20 +137,20 @@ const AboutSection = () => {
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p className="text-[10px] uppercase tracking-[0.25em] text-cyan-300/80 mb-1.5" style={{ fontFamily: "'Manrope', sans-serif" }}>
-                    identity.node
+                    Founder
                   </p>
                   <h3 className="text-xl md:text-2xl font-bold text-white leading-tight" style={{ fontFamily: "'Manrope', sans-serif" }}>
                     Ganesh Patil
                   </h3>
-                  <p className="text-cyan-300/90 text-sm mt-0.5">// AI Automation Builder</p>
+                  <p className="text-cyan-300/90 text-sm mt-0.5">AI Automation Builder</p>
                 </div>
                 <div className="w-10 h-10 rounded-lg border border-cyan-400/40 bg-cyan-500/10 flex items-center justify-center shrink-0">
                   <Cpu className="w-5 h-5 text-cyan-300" />
                 </div>
               </div>
               <div className="mt-4 pt-3 border-t border-white/5 flex items-center gap-3 text-[11px] text-white/60">
-                <span className="flex items-center gap-1.5"><span className="w-1 h-1 rounded-full bg-cyan-400" /> 50+ workflows</span>
-                <span className="flex items-center gap-1.5"><span className="w-1 h-1 rounded-full bg-emerald-400" /> production-grade</span>
+                <span className="flex items-center gap-1.5"><span className="w-1 h-1 rounded-full bg-cyan-400" /> 50+ Workflows Built</span>
+                <span className="flex items-center gap-1.5"><span className="w-1 h-1 rounded-full bg-emerald-400" /> Production Ready</span>
               </div>
             </div>
           </motion.div>
@@ -198,7 +198,7 @@ const AboutSection = () => {
                         </div>
                         <div>
                           <p className="text-[9px] uppercase tracking-[0.2em] text-white/40" style={{ fontFamily: "'Manrope', sans-serif" }}>
-                            {node.type} · node_{idx + 1}
+                            Step {idx + 1}
                           </p>
                           <p className="text-sm font-semibold text-white" style={{ fontFamily: "'Manrope', sans-serif" }}>
                             {node.title}
@@ -212,9 +212,6 @@ const AboutSection = () => {
                           animate={{ opacity: isActive ? [1, 0.3, 1] : 0.5, scale: isActive ? [1, 1.5, 1] : 1 }}
                           transition={{ duration: 0.8, repeat: isActive ? Infinity : 0 }}
                         />
-                        <span className="text-[10px] text-white/40 font-mono">
-                          {isActive ? "executing..." : "idle"}
-                        </span>
                       </div>
                     </div>
 
