@@ -9,14 +9,14 @@ const nodes = [
     icon: Webhook,
     title: "Introduction",
     dot: "#10b981",
-    text: "Hi, I'm an independent automation consultant specializing in building smart, reliable workflows for businesses that want to stop wasting time on manual tasks.",
+    text: "Hi, I'm Ganesh Patil, an AI Automation Builder. I specialize in building reliable, 24/7 AI-powered customer support systems for WhatsApp and websites using n8n. I design the back-end workflows that help businesses answer customer conversations automatically, safely, and smoothly.",
   },
   {
     id: "process",
     icon: Cpu,
     title: "Philosophy",
     dot: "#06b6d4",
-    text: "My focus is simple: understand your business process, identify what can be automated, and build custom solutions using n8n that actually work — day after day, without breaking.",
+    text: "I don't build old-school chatbots that force your customers to click buttons or type exact keywords — when a customer types a real question, button bots break. Instead, I build smart workflows using RAG to link the AI strictly to your business documents, so it answers in natural language without guessing. And because real-world systems can face unexpected lags or API drops, I build a live log into every pipeline to monitor performance, catch issues, and keep things running reliably.",
   },
   {
     id: "output",
