@@ -151,7 +151,7 @@ const AboutSection = () => {
 
           {/* COLUMN 2 — The Logic Nodes */}
           <div className="lg:col-span-7 relative">
-            <div className="space-y-6 relative">
+            <div className="space-y-12 relative">
               {nodes.map((node, idx) => {
                 const Icon = node.icon;
                 const isActive = activeNode === node.id;
