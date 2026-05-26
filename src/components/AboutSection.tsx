@@ -3,27 +3,63 @@ import { useState } from "react";
 import { Webhook, Cpu, CheckCircle2, Zap, Sparkles } from "lucide-react";
 import ganeshPhoto from "@/assets/ganesh-photo.jpeg";
 
+const H = ({ color, children }: { color: string; children: React.ReactNode }) => (
+  <span
+    className="font-semibold px-1 rounded"
+    style={{
+      color,
+      backgroundColor: `${color}14`,
+      textShadow: `0 0 12px ${color}55`,
+    }}
+  >
+    {children}
+  </span>
+);
+
 const nodes = [
   {
     id: "trigger",
     icon: Webhook,
     title: "Introduction",
     dot: "#10b981",
-    text: "Hi, I'm Ganesh Patil, an AI Automation Builder. I specialize in building reliable, 24/7 AI-powered customer support systems for WhatsApp and websites using n8n. I design the back-end workflows that help businesses answer customer conversations automatically, safely, and smoothly.",
+    content: (
+      <>
+        Hi, I'm <H color="#10b981">Ganesh Patil</H>, an{" "}
+        <H color="#10b981">AI Automation Builder</H>. I specialize in building reliable,{" "}
+        <H color="#34d399">24/7 AI-powered customer support systems</H> for{" "}
+        <H color="#34d399">WhatsApp and websites</H> using <H color="#10b981">n8n</H>. I design the back-end workflows that help businesses answer customer conversations automatically, safely, and smoothly.
+      </>
+    ),
   },
   {
     id: "process",
     icon: Cpu,
     title: "Philosophy",
     dot: "#06b6d4",
-    text: "I don't build old-school chatbots that force your customers to click buttons or type exact keywords — when a customer types a real question, button bots break. Instead, I build smart workflows using RAG to link the AI strictly to your business documents, so it answers in natural language without guessing. And because real-world systems can face unexpected lags or API drops, I build a live log into every pipeline to monitor performance, catch issues, and keep things running reliably.",
+    content: (
+      <>
+        I don't build <H color="#f87171">old-school chatbots</H> that force your customers to click buttons or type exact keywords — when a customer types a real question,{" "}
+        <H color="#f87171">button bots break</H>. Instead, I build smart workflows using{" "}
+        <H color="#06b6d4">RAG</H> to link the AI strictly to{" "}
+        <H color="#06b6d4">your business documents</H>, so it answers in{" "}
+        <H color="#22d3ee">natural language</H> without guessing. And because real-world systems can face{" "}
+        <H color="#fbbf24">unexpected lags or API drops</H>, I build a{" "}
+        <H color="#06b6d4">live log</H> into every pipeline to monitor performance, catch issues, and keep things running reliably.
+      </>
+    ),
   },
   {
     id: "output",
     icon: CheckCircle2,
     title: "Drive",
     dot: "#3b82f6",
-    text: "I believe in practical automation that delivers real value. No over-engineering, no unnecessary complexity. Just clean, efficient workflows tailored to what you need.",
+    content: (
+      <>
+        I believe in <H color="#60a5fa">practical automation</H> that delivers{" "}
+        <H color="#60a5fa">real value</H>. No over-engineering, no unnecessary complexity — just{" "}
+        <H color="#3b82f6">clean, efficient workflows</H> tailored to what you need.
+      </>
+    ),
   },
 ];
 
