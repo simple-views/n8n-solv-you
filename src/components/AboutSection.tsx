@@ -183,7 +183,7 @@ const AboutSection = () => {
                           {node.title}
                         </h4>
                         <p className="text-white/75 text-[15px] leading-relaxed">
-                          {node.text}
+                          {node.content}
                         </p>
                       </div>
                     </div>
