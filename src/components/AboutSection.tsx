@@ -188,43 +188,26 @@ const AboutSection = () => {
                       </div>
                     </div>
 
-                    {/* Glowing connection line to next node */}
+                    {/* Subtle connector to next node */}
                     {idx < nodes.length && (
-                      <div className="absolute left-[38px] -bottom-12 h-12 w-[3px] -translate-x-[1px] pointer-events-none">
-                        {/* Outer halo glow */}
+                      <div className="absolute left-[38px] -bottom-12 h-12 w-px -translate-x-[0.5px] pointer-events-none overflow-hidden">
+                        {/* Thin static line */}
                         <div
-                          className="absolute inset-y-0 -left-2 -right-2 blur-md opacity-70"
+                          className="absolute inset-0"
                           style={{
-                            background: `linear-gradient(to bottom, ${node.dot}80, ${nodes[idx + 1]?.dot || "#22c55e"}80)`,
+                            background: `linear-gradient(to bottom, ${node.dot}55, ${nodes[idx + 1]?.dot || "#22c55e"}55)`,
+                            opacity: 0.5,
                           }}
                         />
-                        {/* Core line */}
-                        <div
-                          className="absolute inset-0 rounded-full"
-                          style={{
-                            background: `linear-gradient(to bottom, ${node.dot}, ${nodes[idx + 1]?.dot || "#22c55e"})`,
-                            boxShadow: `0 0 10px ${node.dot}, 0 0 20px ${node.dot}aa`,
-                          }}
-                        />
-                        {/* Traveling pulse */}
+                        {/* Single small traveling pulse */}
                         <motion.div
-                          className="absolute left-1/2 -translate-x-1/2 w-3 h-3 rounded-full"
-                          style={{
-                            backgroundColor: "#ffffff",
-                            boxShadow: `0 0 12px ${node.dot}, 0 0 24px ${node.dot}, 0 0 40px ${node.dot}cc`,
-                          }}
-                          animate={{ top: ["-8%", "108%"], opacity: [0, 1, 1, 0] }}
-                          transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut", delay: idx * 0.4, times: [0, 0.15, 0.85, 1] }}
-                        />
-                        {/* Secondary slower pulse */}
-                        <motion.div
-                          className="absolute left-1/2 -translate-x-1/2 w-2 h-2 rounded-full"
+                          className="absolute left-1/2 -translate-x-1/2 w-1 h-2 rounded-full"
                           style={{
                             backgroundColor: node.dot,
-                            boxShadow: `0 0 10px ${node.dot}`,
+                            boxShadow: `0 0 6px ${node.dot}`,
                           }}
-                          animate={{ top: ["-8%", "108%"] }}
-                          transition={{ duration: 2.4, repeat: Infinity, ease: "linear", delay: idx * 0.4 + 0.9 }}
+                          animate={{ top: ["-10%", "110%"], opacity: [0, 1, 1, 0] }}
+                          transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut", delay: idx * 0.6, times: [0, 0.2, 0.8, 1] }}
                         />
                       </div>
                     )}
