@@ -190,7 +190,7 @@ const AboutSection = () => {
 
                     {/* Subtle connector to next node */}
                     {idx < nodes.length && (
-                      <div className="absolute left-[38px] -bottom-12 h-12 w-px -translate-x-[0.5px] pointer-events-none overflow-hidden">
+                      <div className="absolute left-[38px] -bottom-7 h-7 w-px -translate-x-[0.5px] pointer-events-none overflow-hidden">
                         {/* Thin static line */}
                         <div
                           className="absolute inset-0"
