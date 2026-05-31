@@ -39,7 +39,11 @@ const ContactSection = () => {
     setLoading(true);
     const { error } = await supabase
       .from("contact_submissions")
-      .insert(result.data);
+      .insert({
+        name: result.data.name,
+        email: result.data.email,
+        message: result.data.message,
+      });
     setLoading(false);
 
     if (error) {

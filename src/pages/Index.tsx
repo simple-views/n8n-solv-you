@@ -6,6 +6,7 @@ import ServicesSection from "@/components/ServicesSection";
 import WorkflowSection from "@/components/WorkflowSection";
 import PortfolioSection from "@/components/PortfolioSection";
 import AboutSection from "@/components/AboutSection";
+import ContactSection from "@/components/ContactSection";
 import CTASection from "@/components/CTASection";
 import FooterSection from "@/components/FooterSection";
 
@@ -55,6 +56,7 @@ const Index = () => {
       <div id="about">
         <AboutSection />
       </div>
+      <ContactSection />
       <CTASection />
       <FooterSection />
     </div>
