@@ -86,12 +86,8 @@
     @apply border-border;
   }
 
-  html, body {
-    background-color: #020617;
-  }
-
   body {
-    @apply text-foreground font-sans antialiased;
+    @apply bg-background text-foreground font-sans antialiased;
     font-family: 'Inter', sans-serif;
   }
 
