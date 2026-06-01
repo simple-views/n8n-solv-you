@@ -41,12 +41,15 @@ const Navbar = () => {
             <a
               key={link.label}
               href={link.href}
-              className="text-sm text-primary-foreground/60 hover:text-primary-foreground transition-colors"
+              className="nav-link text-sm text-primary-foreground/70 hover:text-primary-foreground"
             >
               {link.label}
             </a>
           ))}
-          <Button size="sm" className="cta-gradient text-accent-foreground border-0 hover:opacity-90 transition-opacity">
+          <Button
+            size="sm"
+            className="cta-gradient text-accent-foreground border-0 transition-all duration-300 hover:shadow-[0_0_20px_hsl(var(--accent)/0.4)] hover:-translate-y-0.5"
+          >
             Book a Call
           </Button>
         </div>
