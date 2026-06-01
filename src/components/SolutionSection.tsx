@@ -166,7 +166,7 @@ const SolutionSection = () => {
                 Speed & Scale
               </span>
             </h2>
-            <p className="mt-5 text-base md:text-lg text-gray-400 max-w-3xl mx-auto font-medium leading-relaxed">
+            <p className="mt-5 text-base md:text-lg text-gray-300 max-w-3xl mx-auto font-medium leading-relaxed">
               I don't just build bots; I architect custom AI workflows that handle the heavy lifting, so you can focus on the big-picture growth.
             </p>
           </div>
@@ -249,7 +249,7 @@ const SolutionSection = () => {
                     </h3>
 
                     {/* Description */}
-                    <p className="text-gray-400 leading-relaxed text-sm md:text-base group-hover:text-gray-300 transition-colors duration-300">
+                    <p className="text-gray-300/85 leading-relaxed text-sm md:text-base group-hover:text-gray-200 transition-colors duration-300">
                       {solution.description}
                     </p>
 

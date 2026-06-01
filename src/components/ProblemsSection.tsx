@@ -164,7 +164,7 @@ const ProblemsSection = () => {
                 Manual Mode?
               </span>
             </h2>
-            <p className="mt-5 text-base md:text-lg text-gray-400 max-w-2xl mx-auto font-medium leading-relaxed">
+            <p className="mt-5 text-base md:text-lg text-gray-300 max-w-2xl mx-auto font-medium leading-relaxed">
               These are the silent growth-killers I help fix. If this feels familiar, you are losing more than just time.
             </p>
           </div>
@@ -243,7 +243,7 @@ const ProblemsSection = () => {
                       {problem.title}
                     </h3>
 
-                    <p className="text-gray-400 leading-relaxed text-sm md:text-base group-hover:text-gray-300 transition-colors duration-300">
+                    <p className="text-gray-300/85 leading-relaxed text-sm md:text-base group-hover:text-gray-200 transition-colors duration-300">
                       {problem.description}
                     </p>
 

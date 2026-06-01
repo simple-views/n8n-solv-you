@@ -153,7 +153,7 @@ const HeroSection = () => {
           </motion.h1>
 
           <motion.p
-            className="text-lg md:text-xl text-primary-foreground/60 max-w-2xl mb-10 leading-relaxed"
+            className="text-lg md:text-xl text-primary-foreground/75 max-w-2xl mb-10 leading-relaxed"
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
@@ -168,18 +168,30 @@ const HeroSection = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
           >
-            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
+            <motion.div
+              whileHover="hover"
+              initial="rest"
+              animate="rest"
+              variants={{ rest: { scale: 1 }, hover: { scale: 1.03 } }}
+              whileTap={{ scale: 0.98 }}
+            >
               <Button
                 size="lg"
-                className="border-0 px-7 py-3.5 text-base font-semibold text-white rounded-[10px] transition-all duration-[250ms] ease-in-out hover:shadow-[0_0_28px_rgba(99,102,241,0.5)]"
+                className="group border-0 px-7 py-3.5 text-base font-semibold text-white rounded-[10px] transition-all duration-[250ms] ease-in-out hover:shadow-[0_0_28px_rgba(99,102,241,0.5)]"
                 style={{ background: "linear-gradient(135deg, #2563EB, #6366F1)" }}
               >
                 <Calendar className="mr-2 h-5 w-5" />
                 Book a Free Strategy Call
-                <ArrowRight className="ml-2 h-5 w-5" />
+                <motion.span
+                  className="ml-2 inline-flex"
+                  variants={{ rest: { x: 0 }, hover: { x: 4 } }}
+                  transition={{ duration: 0.25, ease: "easeOut" }}
+                >
+                  <ArrowRight className="h-5 w-5" />
+                </motion.span>
               </Button>
             </motion.div>
-            <p className="text-xs text-primary-foreground/40">
+            <p className="text-xs text-primary-foreground/50">
               No pitch. Just a real conversation about your workflow.
             </p>
           </motion.div>

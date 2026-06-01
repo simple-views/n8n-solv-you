@@ -37,20 +37,33 @@ const CTASection = () => {
           >
             Ready to Automate?
           </motion.h2>
-          <p className="text-lg text-primary-foreground/60 mb-10 max-w-xl mx-auto">
+          <p className="text-lg text-primary-foreground/75 mb-10 max-w-xl mx-auto leading-relaxed">
             Book a free 15-minute consultation. I'll listen to your challenges and show you
             exactly how automation can help — no strings attached.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
-              <Button size="lg" className="cta-gradient text-accent-foreground border-0 px-8 py-6 text-base font-semibold hover:opacity-90 transition-opacity">
+            <motion.div
+              whileHover="hover"
+              initial="rest"
+              animate="rest"
+              variants={{ rest: { scale: 1, y: 0 }, hover: { scale: 1.04, y: -2 } }}
+              whileTap={{ scale: 0.97 }}
+            >
+              <Button
+                size="lg"
+                className="cta-gradient text-accent-foreground border-0 px-8 py-6 text-base font-semibold transition-all duration-300 hover:shadow-[0_10px_40px_hsl(var(--accent)/0.45)]"
+              >
                 <Calendar className="mr-2 h-5 w-5" />
                 Book a Call
               </Button>
             </motion.div>
-            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
-              <Button size="lg" variant="outline" className="border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/10 px-8 py-6 text-base">
+            <motion.div whileHover={{ scale: 1.04, y: -2 }} whileTap={{ scale: 0.97 }}>
+              <Button
+                size="lg"
+                variant="outline"
+                className="border-primary-foreground/25 text-primary-foreground hover:bg-primary-foreground/10 hover:border-primary-foreground/50 px-8 py-6 text-base transition-all duration-300"
+              >
                 <MessageCircle className="mr-2 h-5 w-5" />
                 WhatsApp Me
               </Button>

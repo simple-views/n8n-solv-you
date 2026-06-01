@@ -95,7 +95,7 @@ const ContactSection = () => {
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold font-display text-white mb-3">
               Send Me a Message
             </h2>
-            <p className="text-white/60 max-w-md mx-auto">
+            <p className="text-white/75 max-w-md mx-auto leading-relaxed">
               Tell me about your business and what you want to automate. I read every message myself.
             </p>
           </div>
@@ -138,7 +138,7 @@ const ContactSection = () => {
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="Your name"
                   maxLength={100}
-                  className="bg-white/5 border-white/10 text-white placeholder:text-white/30 focus-visible:ring-sky-500/40"
+                  className="input-glow bg-white/5 border-white/10 text-white placeholder:text-white/40 transition-all duration-200"
                 />
                 {errors.name && <p className="text-xs text-red-400">{errors.name}</p>}
               </div>
@@ -151,7 +151,7 @@ const ContactSection = () => {
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="you@company.com"
                   maxLength={255}
-                  className="bg-white/5 border-white/10 text-white placeholder:text-white/30 focus-visible:ring-sky-500/40"
+                  className="input-glow bg-white/5 border-white/10 text-white placeholder:text-white/40 transition-all duration-200"
                 />
                 {errors.email && <p className="text-xs text-red-400">{errors.email}</p>}
               </div>
@@ -166,7 +166,7 @@ const ContactSection = () => {
                 placeholder="Tell me what you want to automate..."
                 rows={5}
                 maxLength={2000}
-                className="bg-white/5 border-white/10 text-white placeholder:text-white/30 focus-visible:ring-sky-500/40 resize-none"
+                className="input-glow bg-white/5 border-white/10 text-white placeholder:text-white/40 resize-none transition-all duration-200"
               />
               {errors.message && <p className="text-xs text-red-400">{errors.message}</p>}
             </div>
