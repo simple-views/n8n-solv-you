@@ -184,6 +184,17 @@
     border-color: hsl(var(--accent) / 0.5) !important;
     box-shadow: 0 0 0 3px hsl(var(--accent) / 0.12), 0 0 24px hsl(var(--accent) / 0.18);
   }
+
+  /* Slow hue-rotate loop for ambient background gradients (subtle, 8deg range, 12s) */
+  @keyframes hue-shift {
+    0%   { filter: hue-rotate(-4deg); }
+    50%  { filter: hue-rotate(4deg); }
+    100% { filter: hue-rotate(-4deg); }
+  }
+  .hue-shift {
+    animation: hue-shift 12s ease-in-out infinite;
+    will-change: filter;
+  }
 }
 
 html {
