@@ -2,6 +2,7 @@ import { motion, useMotionValue, useTransform, animate } from "framer-motion";
 import { ArrowRight, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useEffect, useRef, useState } from "react";
+import MagneticButton from "./MagneticButton";
 
 const AnimatedCounter = ({ target, label }: { target: string; label: string }) => {
   const numericPart = parseInt(target);
@@ -168,29 +169,31 @@ const HeroSection = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
           >
-            <motion.div
-              whileHover="hover"
-              initial="rest"
-              animate="rest"
-              variants={{ rest: { scale: 1 }, hover: { scale: 1.03 } }}
-              whileTap={{ scale: 0.98 }}
-            >
-              <Button
-                size="lg"
-                className="group border-0 px-7 py-3.5 text-base font-semibold text-white rounded-[10px] transition-all duration-[250ms] ease-in-out hover:shadow-[0_0_28px_rgba(99,102,241,0.5)]"
-                style={{ background: "linear-gradient(135deg, #2563EB, #6366F1)" }}
+            <MagneticButton radius={40} strength={14}>
+              <motion.div
+                whileHover="hover"
+                initial="rest"
+                animate="rest"
+                variants={{ rest: { scale: 1 }, hover: { scale: 1.03 } }}
+                whileTap={{ scale: 0.98 }}
               >
-                <Calendar className="mr-2 h-5 w-5" />
-                Book a Free Strategy Call
-                <motion.span
-                  className="ml-2 inline-flex"
-                  variants={{ rest: { x: 0 }, hover: { x: 4 } }}
-                  transition={{ duration: 0.25, ease: "easeOut" }}
+                <Button
+                  size="lg"
+                  className="group border-0 px-7 py-3.5 text-base font-semibold text-white rounded-[10px] transition-all duration-[250ms] ease-in-out hover:shadow-[0_0_28px_rgba(99,102,241,0.5)]"
+                  style={{ background: "linear-gradient(135deg, #2563EB, #6366F1)" }}
                 >
-                  <ArrowRight className="h-5 w-5" />
-                </motion.span>
-              </Button>
-            </motion.div>
+                  <Calendar className="mr-2 h-5 w-5" />
+                  Book a Free Strategy Call
+                  <motion.span
+                    className="ml-2 inline-flex"
+                    variants={{ rest: { x: 0 }, hover: { x: 4 } }}
+                    transition={{ duration: 0.25, ease: "easeOut" }}
+                  >
+                    <ArrowRight className="h-5 w-5" />
+                  </motion.span>
+                </Button>
+              </motion.div>
+            </MagneticButton>
             <p className="text-xs text-primary-foreground/50">
               No pitch. Just a real conversation about your workflow.
             </p>

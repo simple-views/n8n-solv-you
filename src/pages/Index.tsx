@@ -9,6 +9,7 @@ import AboutSection from "@/components/AboutSection";
 import ContactSection from "@/components/ContactSection";
 import CTASection from "@/components/CTASection";
 import FooterSection from "@/components/FooterSection";
+import ConnectorBridge from "@/components/ConnectorBridge";
 
 const SectionDivider = ({ accent = "rgba(14,165,233,0.08)", lineColor = "rgba(14,165,233,0.3)" }: { accent?: string; lineColor?: string }) => (
   <div className="relative h-16 md:h-24 overflow-hidden" style={{ background: "#020617" }}>
@@ -39,10 +40,7 @@ const Index = () => {
         lineColor="rgba(249,115,22,0.25)"
       />
       <ProblemsSection />
-      <SectionDivider
-        accent="rgba(14,165,233,0.08)"
-        lineColor="rgba(14,165,233,0.3)"
-      />
+      <ConnectorBridge />
       <SolutionSection />
       <SectionDivider
         accent="rgba(14,165,233,0.06)"
