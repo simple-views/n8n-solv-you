@@ -86,7 +86,7 @@ const SolutionSection = () => {
       style={{ background: "#020617" }}
     >
       {/* Animated Background Elements */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+      <div className="absolute inset-0 pointer-events-none overflow-hidden hue-shift">
         {/* Central Pulsing Glow */}
         <motion.div
           className="absolute w-[900px] h-[900px] rounded-full blur-3xl"
