@@ -271,11 +271,20 @@ const WorkflowSection = () => {
                   )}
 
                   <span
-                    className="text-[10px] font-mono font-semibold tracking-[0.18em] mb-2 px-2 py-0.5 rounded"
+                    className="text-[10px] font-mono font-semibold tracking-[0.18em] mb-2 px-2 py-0.5 rounded inline-flex items-center gap-1.5"
                     style={{ color: step.color, background: `${step.color}14`, border: `1px solid ${step.color}30` }}
                   >
+                    {index === steps.length - 1 && (
+                      <motion.span
+                        className="w-1.5 h-1.5 rounded-full"
+                        style={{ background: "#22c55e", boxShadow: "0 0 8px #22c55e" }}
+                        animate={{ opacity: [1, 0.15, 1] }}
+                        transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
+                      />
+                    )}
                     {step.tag}
                   </span>
+
                   <h3 className="text-xl font-bold text-white mb-2">{step.label}</h3>
                   <p className="text-sm text-slate-400 leading-relaxed max-w-[210px]">{step.desc}</p>
                 </div>
