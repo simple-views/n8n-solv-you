@@ -173,6 +173,23 @@ const WorkflowSection = () => {
             />
           </div>
 
+          {/* Live data packet travelling along the line (desktop) */}
+          <div className="hidden md:block absolute top-12 left-[10%] right-[10%] h-[2px] z-[5] pointer-events-none">
+            <motion.div
+              className="absolute -top-[3px] w-2 h-2 rounded-full"
+              style={{ background: "#ffffff", boxShadow: "0 0 12px 4px rgba(125,211,252,0.9)" }}
+              animate={{ x: ["0%", "100%"], opacity: [0, 1, 1, 0] }}
+              transition={{ duration: 3.8, repeat: Infinity, ease: "linear", times: [0, 0.08, 0.92, 1] }}
+            />
+            <motion.div
+              className="absolute -top-[2px] w-1.5 h-1.5 rounded-full"
+              style={{ background: "#22c55e", boxShadow: "0 0 10px 3px rgba(34,197,94,0.8)" }}
+              animate={{ x: ["0%", "100%"], opacity: [0, 1, 1, 0] }}
+              transition={{ duration: 3.8, repeat: Infinity, ease: "linear", delay: 1.9, times: [0, 0.08, 0.92, 1] }}
+            />
+          </div>
+
+
           <div className="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-6 relative z-10">
             {steps.map((step, index) => (
               <ScrollReveal key={step.label} delay={index * 0.12}>
