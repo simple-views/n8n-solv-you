@@ -191,6 +191,24 @@ const WorkflowSection = () => {
                       transition={{ duration: 2.4, repeat: Infinity, delay: index * 0.4, ease: "easeInOut" }}
                     />
 
+                    {/* Continuous breathing glow behind the final result */}
+                    {index === steps.length - 1 && (
+                      <>
+                        <motion.div
+                          className="absolute inset-0 -m-8 rounded-full pointer-events-none"
+                          style={{ background: `radial-gradient(circle, ${step.color}66, transparent 70%)`, filter: "blur(26px)" }}
+                          animate={{ scale: [1, 1.35, 1], opacity: [0.35, 0.85, 0.35] }}
+                          transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
+                        />
+                        <motion.div
+                          className="absolute inset-0 -m-2 rounded-[22px] pointer-events-none"
+                          style={{ border: `1px solid ${step.color}55` }}
+                          animate={{ scale: [1, 1.18, 1], opacity: [0.6, 0, 0.6] }}
+                          transition={{ duration: 3.4, repeat: Infinity, ease: "easeOut" }}
+                        />
+                      </>
+                    )}
+
                     {/* Floating rotation for non-diamond shapes */}
                     <motion.div
                       animate={
@@ -201,9 +219,20 @@ const WorkflowSection = () => {
                       transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: index * 0.3 }}
                     >
                       <ShapeWrapper shape={step.shape} color={step.color} bg={step.bg} ring={step.ring}>
-                        <step.icon className="h-9 w-9" style={{ color: step.color }} strokeWidth={1.8} />
+                        {index === 0 ? (
+                          <div className="flex flex-col items-center gap-1">
+                            <div className="flex items-center gap-1.5">
+                              <WhatsAppGlyph className="h-5 w-5" color="#25D366" />
+                              <Instagram className="h-5 w-5" style={{ color: "#E1306C" }} strokeWidth={2} />
+                            </div>
+                            <MessageSquare className="h-5 w-5" style={{ color: step.color }} strokeWidth={2} />
+                          </div>
+                        ) : (
+                          <step.icon className="h-9 w-9" style={{ color: step.color }} strokeWidth={1.8} />
+                        )}
                       </ShapeWrapper>
                     </motion.div>
+
 
                     {/* Step number badge */}
                     <motion.span
