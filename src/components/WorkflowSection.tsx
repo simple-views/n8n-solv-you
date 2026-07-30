@@ -1,49 +1,56 @@
 import { motion } from "framer-motion";
-import { Webhook, Workflow, Send, BadgeCheck } from "lucide-react";
+import { Instagram, MessageSquare, BrainCircuit, Headset, BadgeCheck } from "lucide-react";
 import ScrollReveal from "./ScrollReveal";
+
+const WhatsAppGlyph = ({ className = "", color }: { className?: string; color: string }) => (
+  <svg viewBox="0 0 24 24" className={className} fill={color} aria-hidden="true">
+    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.23 8.23 0 0 1 8.24 8.24c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.84-.2-.48-.4-.42-.55-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.54c.13.17 1.73 2.64 4.19 3.7.59.26 1.04.4 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.29Z" />
+  </svg>
+);
 
 const steps = [
   {
-    icon: Webhook,
-    label: "Trigger",
-    desc: "Email received, form submitted, or scheduled event",
+    icon: MessageSquare,
+    label: "Multi-Channel Entry",
+    desc: "Guest messages your resort via WhatsApp, Instagram, or Web Chat.",
     color: "#f97316", // orange — ignition
     bg: "rgba(249,115,22,0.12)",
     ring: "rgba(249,115,22,0.35)",
     shape: "hex", // hexagon for trigger
-    tag: "WEBHOOK",
+    tag: "INQUIRY",
   },
   {
-    icon: Workflow,
-    label: "Logic",
-    desc: "Route, filter, and process data intelligently",
+    icon: BrainCircuit,
+    label: "Instant Responce",
+    desc: "AI handles 80% of your repetitive queries and instantly captures warm leads 24/7.",
     color: "#a855f7", // purple — thinking
     bg: "rgba(168,85,247,0.12)",
     ring: "rgba(168,85,247,0.35)",
     shape: "diamond",
-    tag: "IF / SWITCH",
+    tag: "AI POWERED SUPPORT SYSTEM",
   },
   {
-    icon: Send,
-    label: "Action",
-    desc: "Send replies, create tickets, update records",
+    icon: Headset,
+    label: "Smart Human Handoff",
+    desc: "If the request is complex or needs a personal touch, it is instantly routed to your staff.",
     color: "#0ea5e9", // blue — execution
     bg: "rgba(14,165,233,0.12)",
     ring: "rgba(14,165,233,0.35)",
     shape: "circle",
-    tag: "EXECUTE",
+    tag: "ESCALATION",
   },
   {
     icon: BadgeCheck,
-    label: "Result",
-    desc: "Task completed, customer notified, data logged",
+    label: "Zero Missed Guests",
+    desc: "Stop losing late-night inquiries to the resort down the street. Every single message is answered in seconds.",
     color: "#22c55e", // green — success
     bg: "rgba(34,197,94,0.12)",
     ring: "rgba(34,197,94,0.35)",
     shape: "square",
-    tag: "SUCCESS",
+    tag: "24/7 COVERAGE",
   },
 ];
+
 
 const ShapeWrapper = ({
   shape,
@@ -166,6 +173,23 @@ const WorkflowSection = () => {
             />
           </div>
 
+          {/* Live data packet travelling along the line (desktop) */}
+          <div className="hidden md:block absolute top-12 left-[10%] right-[10%] h-[2px] z-[5] pointer-events-none">
+            <motion.div
+              className="absolute -top-[3px] w-2 h-2 rounded-full"
+              style={{ background: "#ffffff", boxShadow: "0 0 12px 4px rgba(125,211,252,0.9)" }}
+              animate={{ x: ["0%", "100%"], opacity: [0, 1, 1, 0] }}
+              transition={{ duration: 3.8, repeat: Infinity, ease: "linear", times: [0, 0.08, 0.92, 1] }}
+            />
+            <motion.div
+              className="absolute -top-[2px] w-1.5 h-1.5 rounded-full"
+              style={{ background: "#22c55e", boxShadow: "0 0 10px 3px rgba(34,197,94,0.8)" }}
+              animate={{ x: ["0%", "100%"], opacity: [0, 1, 1, 0] }}
+              transition={{ duration: 3.8, repeat: Infinity, ease: "linear", delay: 1.9, times: [0, 0.08, 0.92, 1] }}
+            />
+          </div>
+
+
           <div className="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-6 relative z-10">
             {steps.map((step, index) => (
               <ScrollReveal key={step.label} delay={index * 0.12}>
@@ -184,6 +208,24 @@ const WorkflowSection = () => {
                       transition={{ duration: 2.4, repeat: Infinity, delay: index * 0.4, ease: "easeInOut" }}
                     />
 
+                    {/* Continuous breathing glow behind the final result */}
+                    {index === steps.length - 1 && (
+                      <>
+                        <motion.div
+                          className="absolute inset-0 -m-8 rounded-full pointer-events-none"
+                          style={{ background: `radial-gradient(circle, ${step.color}66, transparent 70%)`, filter: "blur(26px)" }}
+                          animate={{ scale: [1, 1.35, 1], opacity: [0.35, 0.85, 0.35] }}
+                          transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
+                        />
+                        <motion.div
+                          className="absolute inset-0 -m-2 rounded-[22px] pointer-events-none"
+                          style={{ border: `1px solid ${step.color}55` }}
+                          animate={{ scale: [1, 1.18, 1], opacity: [0.6, 0, 0.6] }}
+                          transition={{ duration: 3.4, repeat: Infinity, ease: "easeOut" }}
+                        />
+                      </>
+                    )}
+
                     {/* Floating rotation for non-diamond shapes */}
                     <motion.div
                       animate={
@@ -194,9 +236,20 @@ const WorkflowSection = () => {
                       transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: index * 0.3 }}
                     >
                       <ShapeWrapper shape={step.shape} color={step.color} bg={step.bg} ring={step.ring}>
-                        <step.icon className="h-9 w-9" style={{ color: step.color }} strokeWidth={1.8} />
+                        {index === 0 ? (
+                          <div className="flex flex-col items-center gap-1">
+                            <div className="flex items-center gap-1.5">
+                              <WhatsAppGlyph className="h-5 w-5" color="#25D366" />
+                              <Instagram className="h-5 w-5" style={{ color: "#E1306C" }} strokeWidth={2} />
+                            </div>
+                            <MessageSquare className="h-5 w-5" style={{ color: step.color }} strokeWidth={2} />
+                          </div>
+                        ) : (
+                          <step.icon className="h-9 w-9" style={{ color: step.color }} strokeWidth={1.8} />
+                        )}
                       </ShapeWrapper>
                     </motion.div>
+
 
                     {/* Step number badge */}
                     <motion.span
@@ -235,11 +288,20 @@ const WorkflowSection = () => {
                   )}
 
                   <span
-                    className="text-[10px] font-mono font-semibold tracking-[0.18em] mb-2 px-2 py-0.5 rounded"
+                    className="text-[10px] font-mono font-semibold tracking-[0.18em] mb-2 px-2 py-0.5 rounded inline-flex items-center gap-1.5"
                     style={{ color: step.color, background: `${step.color}14`, border: `1px solid ${step.color}30` }}
                   >
+                    {index === steps.length - 1 && (
+                      <motion.span
+                        className="w-1.5 h-1.5 rounded-full"
+                        style={{ background: "#22c55e", boxShadow: "0 0 8px #22c55e" }}
+                        animate={{ opacity: [1, 0.15, 1] }}
+                        transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
+                      />
+                    )}
                     {step.tag}
                   </span>
+
                   <h3 className="text-xl font-bold text-white mb-2">{step.label}</h3>
                   <p className="text-sm text-slate-400 leading-relaxed max-w-[210px]">{step.desc}</p>
                 </div>
