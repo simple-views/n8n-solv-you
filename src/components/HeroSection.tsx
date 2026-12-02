@@ -113,16 +113,40 @@ const HeroSection = () => {
             <br />So You Focus on Growth
           </motion.h1>
 
-          {/* Subheadline */}
-          <motion.p
-            className="text-lg md:text-xl text-primary-foreground/75 max-w-2xl mb-10 leading-relaxed"
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-          >
-            Stop wasting hours on repetitive WhatsApp messages, emails, and missed customer queries.
-            I build custom done-for-you automation workflows that reply instantly, capture qualified leads, and keep your business running smoothly — without expensive SaaS software.
-          </motion.p>
+        {/* Subheadline with Contrast & Highlights */}
+<motion.div
+  className="max-w-2xl mb-10 space-y-3"
+  initial={{ opacity: 0, y: 40 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
+>
+  {/* Hook / Pain Point: Muted tone for context */}
+  <p className="text-base md:text-lg text-primary-foreground/60 leading-relaxed">
+    Stop wasting hours on repetitive WhatsApp messages, emails, and missed customer queries.
+  </p>
+
+  {/* Solution: High-contrast with bold outcome emphasis */}
+  <p className="text-lg md:text-xl text-primary-foreground/90 font-normal leading-relaxed">
+    I build{" "}
+    <span className="text-white font-semibold">
+      custom done-for-you automation workflows
+    </span>{" "}
+    that{" "}
+    <span className="text-white font-semibold underline decoration-accent/40 underline-offset-4">
+      reply instantly
+    </span>
+    ,{" "}
+    <span className="text-white font-semibold">
+      capture qualified leads
+    </span>
+    , and keep your business running smoothly —{" "}
+    <span className="inline-block px-2.5 py-0.5 rounded-md text-xs font-medium tracking-wide uppercase bg-accent/10 border border-accent/25 text-accent align-middle">
+      without expensive SaaS
+    </span>
+    .
+  </p>
+</motion.div>
+
 
           {/* Primary CTA Button */}
           <motion.div
