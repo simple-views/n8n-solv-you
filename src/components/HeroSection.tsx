@@ -13,7 +13,7 @@ const FloatingParticle = ({ delay, x, y, size }: { delay: number; x: string; y: 
   />
 );
 
-const rotatingServices = [
+const words = [
   "Repetitive Tasks",
   "WhatsApp Support",
   "Email & Follow-Ups",
@@ -25,19 +25,20 @@ const scrollToContact = () => {
 };
 
 const HeroSection = () => {
-  const [currentService, setCurrentService] = useState(0);
+  const [currentWord, setCurrentWord] = useState(0);
 
   useEffect(() => {
-    const interval = window.setInterval(() => {
-      setCurrentService((current) => (current + 1) % rotatingServices.length);
+    const interval = setInterval(() => {
+      setCurrentWord((prev) => (prev + 1) % words.length);
     }, 2800);
-    return () => window.clearInterval(interval);
+    return () => clearInterval(interval);
   }, []);
 
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden" style={{ background: "#020617" }}>
       <div className="absolute inset-0 grid-pattern opacity-40" />
 
+      {/* Animated ambient glow */}
       <motion.div
         className="absolute w-[600px] h-[600px] rounded-full bg-accent/5 blur-[120px]"
         animate={{ x: ["-50%", "-40%", "-60%", "-50%"], y: ["-30%", "-20%", "-40%", "-30%"] }}
@@ -45,6 +46,7 @@ const HeroSection = () => {
         style={{ top: "30%", left: "50%" }}
       />
 
+      {/* Floating particles */}
       <FloatingParticle delay={0} x="10%" y="20%" size={6} />
       <FloatingParticle delay={1} x="80%" y="30%" size={4} />
       <FloatingParticle delay={2} x="60%" y="70%" size={8} />
@@ -52,15 +54,16 @@ const HeroSection = () => {
       <FloatingParticle delay={1.5} x="75%" y="80%" size={3} />
       <FloatingParticle delay={3} x="40%" y="15%" size={7} />
 
-      <div className="relative z-10 w-full section-padding pt-20 pb-8">
+      <div className="relative z-10 w-full section-padding pt-28 pb-20">
         <div className="max-w-4xl mx-auto">
+          {/* Badge */}
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
           >
             <motion.span
-              className="inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm font-semibold mb-4 border border-accent/25 backdrop-blur-md"
+              className="inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm font-semibold mb-6 border border-accent/25 backdrop-blur-md"
               style={{ background: "linear-gradient(135deg, hsl(var(--accent) / 0.12), hsl(var(--accent) / 0.04))" }}
               animate={{
                 boxShadow: [
@@ -79,46 +82,49 @@ const HeroSection = () => {
                 />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
               </motion.span>
-              <span className="bg-gradient-to-r from-accent to-accent/70 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-accent to-accent/70 bg-clip-text text-transparent tracking-wide">
                 Done-For-You AI Automation
               </span>
             </motion.span>
           </motion.div>
 
+          {/* Headline with Inline Rotating Word */}
           <motion.h1
-            className="text-4xl md:text-4xl lg:text-6xl xl:text-7xl font-bold font-display text-primary-foreground leading-[1.1] mb-4"
+            className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold font-display text-primary-foreground leading-[1.1] mb-6"
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
           >
-            I Automate Your <span className="text-accent">WhatsApp &amp; Support</span>
+            I Automate Your{" "}
+            <span className="gradient-text relative inline-block min-w-[260px] md:min-w-[320px]">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={words[currentWord]}
+                  className="inline-block"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -20 }}
+                  transition={{ duration: 0.35, ease: "easeInOut" }}
+                >
+                  {words[currentWord]}
+                </motion.span>
+              </AnimatePresence>
+            </span>
             <br />So You Focus on Growth
           </motion.h1>
 
-          <div className="mb-4 min-h-7 text-base md:text-lg font-medium text-accent" aria-live="polite">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span
-                key={currentService}
-                className="inline-block"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.28, ease: "easeInOut" }}
-              >
-                {rotatingServices[currentService]}
-              </motion.span>
-            </AnimatePresence>
-          </div>
-
+          {/* Subheadline */}
           <motion.p
-            className="text-lg md:text-xl text-primary-foreground/75 max-w-2xl mb-5 leading-relaxed"
+            className="text-lg md:text-xl text-primary-foreground/75 max-w-2xl mb-10 leading-relaxed"
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
           >
-            Stop wasting hours on repetitive WhatsApp messages, emails, and missed customer queries. I build custom done-for-you automation workflows that reply instantly, capture qualified leads, and keep your business running smoothly — without expensive SaaS software.
+            Stop wasting hours on repetitive WhatsApp messages, emails, and missed customer queries.
+            I build custom done-for-you automation workflows that reply instantly, capture qualified leads, and keep your business running smoothly — without expensive SaaS software.
           </motion.p>
 
+          {/* Primary CTA Button */}
           <motion.div
             className="flex flex-col items-start gap-3"
             initial={{ opacity: 0, y: 40 }}
@@ -127,8 +133,10 @@ const HeroSection = () => {
           >
             <MagneticButton radius={40} strength={14}>
               <motion.div
-                whileHover={{ scale: 1.03 }}
-                initial={{ scale: 1 }}
+                whileHover="hover"
+                initial="rest"
+                animate="rest"
+                variants={{ rest: { scale: 1 }, hover: { scale: 1.03 } }}
                 whileTap={{ scale: 0.98 }}
               >
                 <Button
@@ -139,7 +147,13 @@ const HeroSection = () => {
                 >
                   <Calendar className="mr-2 h-5 w-5" />
                   Request a Discovery Call
-                  <ArrowRight className="ml-2 h-5 w-5" />
+                  <motion.span
+                    className="ml-2 inline-flex"
+                    variants={{ rest: { x: 0 }, hover: { x: 4 } }}
+                    transition={{ duration: 0.25, ease: "easeOut" }}
+                  >
+                    <ArrowRight className="h-5 w-5" />
+                  </motion.span>
                 </Button>
               </motion.div>
             </MagneticButton>
