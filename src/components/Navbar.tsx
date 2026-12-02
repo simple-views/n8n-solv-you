@@ -9,6 +9,10 @@ const navLinks = [
   { label: "About", href: "#about" },
 ];
 
+const scrollToContact = () => {
+  document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+};
+
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -32,7 +36,7 @@ const Navbar = () => {
     >
       <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
         <a href="#" className="text-lg font-bold font-display text-primary-foreground">
-          Ganesh<span className="text-accent">Patil</span>
+          <span className="text-accent">GP</span>FlowAI
         </a>
 
         {/* Desktop */}
@@ -49,8 +53,9 @@ const Navbar = () => {
           <Button
             size="sm"
             className="cta-gradient text-accent-foreground border-0 transition-all duration-300 hover:shadow-[0_0_20px_hsl(var(--accent)/0.4)] hover:-translate-y-0.5"
+            onClick={scrollToContact}
           >
-            Book a Call
+            Request a Call
           </Button>
         </div>
 
@@ -81,7 +86,15 @@ const Navbar = () => {
               {link.label}
             </a>
           ))}
-          <Button className="w-full cta-gradient text-accent-foreground border-0">Book a Call</Button>
+          <Button
+            className="w-full cta-gradient text-accent-foreground border-0"
+            onClick={() => {
+              setMobileOpen(false);
+              scrollToContact();
+            }}
+          >
+            Request a Call
+          </Button>
         </motion.div>
       )}
     </motion.nav>
