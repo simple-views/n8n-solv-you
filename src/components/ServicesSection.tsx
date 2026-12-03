@@ -38,18 +38,18 @@ const services: ServiceData[] = [
     badge: "WhatsApp • Web • Both",
     title: "24/7 Support & Lead Qualification (WhatsApp or Web)",
     description:
-      "Handles customer questions 24/7 on WhatsApp, your website, or both—built around whichever channel your customers actually use. It replies naturally in English, Hindi, or Marathi using only your approved business details, qualifies serious buyers, and escalates urgent or custom requests straight to you or your team.",
+      "Handles customer questions 24/7 on WhatsApp, your website, or both—built around whichever channel your customers actually use. It understands and replies naturally in multiple languages using only your approved business details, qualifies serious buyers, and escalates urgent or custom requests straight to you or your team.",
     features: [
       {
         keyword: "Built for Your Preferred Channel",
         detail:
-          "Deploy on WhatsApp, your website, or connect both to the same workflow—tailored to your exact business requirements without paying for channels you don't need.",
+          "Deploy on WhatsApp, your website, or both—tailored strictly to how your customers reach out.",
         icon: Sparkles,
       },
       {
-        keyword: "Instant Answers in 3 Languages",
+        keyword: "Natural Multilingual Replies",
         detail:
-          "Responds naturally in English, Hindi, or Marathi using only your approved business information—covering pricing, details, location, and availability.",
+          "Understands and responds naturally in multiple languages using only your approved business information—covering pricing, details, location, and availability.",
         icon: CheckCircle2,
       },
       {
@@ -62,7 +62,7 @@ const services: ServiceData[] = [
     videoId: "C2uvwfV37mU",
     stats: [
       { value: "24/7", label: "Instant Replies" },
-      { value: "3 Lang", label: "EN • HI • MR" },
+      { value: "Multi", label: "Languages" },
       { value: "Flexible", label: "WhatsApp / Web" },
     ],
     cta: "See How It Works",
@@ -77,7 +77,7 @@ const services: ServiceData[] = [
       {
         keyword: "Automatic Sorting & Labeling",
         detail:
-          "Separates incoming emails into clear buckets—new inquiries, routine questions, support requests, and urgent threads—without manual sorting.",
+          "Separates incoming emails into clear buckets—high-value leads, FAQs, urgent support requests, or job applications and career inquiries—without manual sorting.",
         icon: FileCheck,
       },
       {
