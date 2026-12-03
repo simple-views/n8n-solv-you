@@ -16,9 +16,9 @@ const problems = [
         <circle cx="12" cy="12" r="9" stroke="url(#glow1)" strokeWidth="2" />
       </svg>
     ),
-    title: "Wasted Hours on Routine Tasks",
+    title: "Answering the Same Questions All Day",
     description:
-      "Your team spends half their day answering the same 5–10 questions. This is valuable time that should be spent on sales and growth, not repetitive typing.",
+      '"Price?", "Details?", "Location?", "Availability?" — you and your team waste hours every day typing the exact same replies on WhatsApp and email instead of focusing on real work and closing deals.',
   },
   {
     number: "02",
@@ -36,9 +36,9 @@ const problems = [
         <path d="M18 11l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" stroke="url(#glow2)" strokeWidth="2" strokeLinecap="round" />
       </svg>
     ),
-    title: "Lost Leads & Missed Sales",
+    title: "Losing Buyers When You're Busy or Offline",
     description:
-      "In today's market, a slow reply is a lost sale. When important messages slip through the cracks, your customers simply walk away to competitors.",
+      "Genuine customers don't wait. When someone messages during a busy afternoon, after office hours, or on a Sunday, a slow reply means they simply message your competitor next.",
   },
   {
     number: "03",
@@ -54,9 +54,9 @@ const problems = [
         <line x1="1" y1="1" x2="23" y2="23" stroke="url(#glow3)" strokeWidth="2" strokeLinecap="round" />
       </svg>
     ),
-    title: "Lack of Business Visibility",
+    title: "Serious Leads Buried in Messy Chats & Inboxes",
     description:
-      "Without a system, you have no idea why customers are complaining. You lose control over service quality because everything is buried in a messy inbox.",
+      "High-value inquiries get mixed up with casual questions and routine emails. Without a system to sort and capture them, good leads slip through the cracks and follow-ups get forgotten.",
   },
   {
     number: "04",
@@ -73,9 +73,9 @@ const problems = [
         <path d="M7 17l-4 4" stroke="url(#glow4)" strokeWidth="2.5" strokeLinecap="round" />
       </svg>
     ),
-    title: "The Scaling Bottleneck",
+    title: "Everything Slows Down When Volume Spikes",
     description:
-      "You cannot grow if your workload doubles with every new customer. You need a system that works while you sleep so you can scale without limits.",
+      "When your business relies on manual replies, every new inquiry adds more pressure. The moment you or your staff get busy—or someone is on leave—response times drop and customer experience suffers.",
   },
 ];
 
@@ -165,7 +165,7 @@ const ProblemsSection = () => {
               </span>
             </h2>
             <p className="mt-5 text-base md:text-lg text-gray-300 max-w-2xl mx-auto font-medium leading-relaxed">
-              These are the silent growth-killers I help fix. If this feels familiar, you are losing more than just time.
+              These are the everyday bottlenecks that quietly cost you time and customers. If this feels familiar, you are losing more than just hours.
             </p>
           </div>
         </ScrollReveal>
