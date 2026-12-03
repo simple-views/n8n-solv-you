@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import logoNav from "@/assets/gpflowai-nav.png.asset.json";
 
 const navLinks = [
   { label: "Services", href: "#services" },
@@ -35,8 +36,12 @@ const Navbar = () => {
       transition={{ duration: 0.4 }}
     >
       <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
-        <a href="#" className="text-lg font-bold font-display text-primary-foreground">
-          <span className="text-accent">GP</span>FlowAI
+        <a href="#" className="flex shrink-0 items-center" aria-label="GPFlowAI home">
+          <img
+            src={logoNav.url}
+            alt="GPFlowAI"
+            className="h-9 w-auto object-contain md:h-10"
+          />
         </a>
 
         {/* Desktop */}

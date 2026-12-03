@@ -1,13 +1,17 @@
 import { Linkedin, Mail, MessageCircle } from "lucide-react";
+import logoFull from "@/assets/gpflowai-full.png.asset.json";
 
 const FooterSection = () => {
   return (
     <footer className="section-padding py-12 bg-primary text-primary-foreground">
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="text-center md:text-left">
-            <h3 className="text-lg font-bold font-display">Ganesh Patil</h3>
-            <p className="text-primary-foreground/50 text-sm">Automation Freelancer</p>
+          <div className="flex justify-center md:justify-start">
+            <img
+              src={logoFull.url}
+              alt="GPFlowAI — AI Automation for Business Growth"
+              className="h-24 w-auto max-w-full object-contain md:h-28"
+            />
           </div>
 
           <div className="flex items-center gap-6">

@@ -3,6 +3,7 @@ import { ArrowRight, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import MagneticButton from "./MagneticButton";
+import logoFull from "@/assets/gpflowai-full.png.asset.json";
 
 const FloatingParticle = ({ delay, x, y, size }: { delay: number; x: string; y: string; size: number }) => (
   <motion.div
@@ -55,7 +56,8 @@ const HeroSection = () => {
       <FloatingParticle delay={3} x="40%" y="15%" size={7} />
 
       <div className="relative z-10 w-full section-padding pt-28 pb-20">
-        <div className="max-w-4xl mx-auto">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(14rem,0.65fr)] lg:gap-8">
+        <div className="max-w-4xl">
           {/* Badge */}
           <motion.div
             initial={{ opacity: 0, y: 40 }}
@@ -183,6 +185,19 @@ const HeroSection = () => {
               No pitch. Just a real conversation about your workflow.
             </p>
           </motion.div>
+        </div>
+        <motion.div
+          className="mx-auto mt-8 w-full max-w-[19rem] lg:mt-0 lg:max-w-[18rem] 2xl:max-w-[21rem]"
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.45, ease: "easeOut" }}
+        >
+          <img
+            src={logoFull.url}
+            alt="GPFlowAI — AI Automation for Business Growth"
+            className="h-auto w-full object-contain"
+          />
+        </motion.div>
         </div>
       </div>
     </section>
