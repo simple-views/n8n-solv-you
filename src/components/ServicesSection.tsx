@@ -246,7 +246,7 @@ const ServiceCard = ({ service, index }: { service: ServiceData; index: number }
           />
 
           {/* ===== COLLAPSED STATE ===== */}
-          <div className="relative z-10 p-7 md:p-9">
+          <div className="relative z-10 p-7 md:p-9 flex flex-col">
             {/* Icon + Badge */}
             <div className="flex items-center justify-between gap-3 mb-6">
               <motion.div
@@ -276,13 +276,13 @@ const ServiceCard = ({ service, index }: { service: ServiceData; index: number }
               </span>
             </div>
 
-            {/* Title */}
-            <h3 className="text-xl md:text-2xl font-bold text-white mb-3.5 tracking-tight group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-cyan-300 group-hover:to-blue-300 transition-all duration-300">
+            {/* Title — consistent height on desktop */}
+            <h3 className="text-xl md:text-2xl font-bold text-white mb-3.5 tracking-tight md:min-h-[4rem] flex items-start group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-cyan-300 group-hover:to-blue-300 transition-all duration-300">
               {service.title}
             </h3>
 
-            {/* Description */}
-            <p className="text-slate-300 leading-relaxed text-sm md:text-[0.95rem] group-hover:text-slate-200 transition-colors duration-300">
+            {/* Description — adds breathing room on shorter cards so stats align */}
+            <p className="text-slate-300 leading-relaxed text-sm md:text-[0.95rem] md:min-h-[8.5rem] group-hover:text-slate-200 transition-colors duration-300">
               {service.description}
             </p>
 
