@@ -1,5 +1,12 @@
 import { motion } from "framer-motion";
-import { Instagram, MessageSquare, BrainCircuit, Headset, BadgeCheck } from "lucide-react";
+import {
+  Instagram,
+  MessageSquare,
+  Mail,
+  BrainCircuit,
+  FileSpreadsheet,
+  Headset,
+} from "lucide-react";
 import ScrollReveal from "./ScrollReveal";
 
 const WhatsAppGlyph = ({ className = "", color }: { className?: string; color: string }) => (
@@ -11,46 +18,45 @@ const WhatsAppGlyph = ({ className = "", color }: { className?: string; color: s
 const steps = [
   {
     icon: MessageSquare,
-    label: "Multi-Channel Entry",
-    desc: "Guest messages your resort via WhatsApp, Instagram, or Web Chat.",
+    label: "Customer Reaches Out",
+    desc: "A customer messages you on WhatsApp, Instagram, your website, or sends an email—in any language they're comfortable with.",
     color: "#f97316", // orange — ignition
     bg: "rgba(249,115,22,0.12)",
     ring: "rgba(249,115,22,0.35)",
-    shape: "hex", // hexagon for trigger
+    shape: "hex",
     tag: "INQUIRY",
   },
   {
     icon: BrainCircuit,
-    label: "Instant Responce",
-    desc: "AI handles 80% of your repetitive queries and instantly captures warm leads 24/7.",
+    label: "Instant, Accurate Reply",
+    desc: "Your custom AI system pulls the exact answer from your approved business details and replies in seconds—24/7.",
     color: "#a855f7", // purple — thinking
     bg: "rgba(168,85,247,0.12)",
     ring: "rgba(168,85,247,0.35)",
     shape: "diamond",
-    tag: "AI POWERED SUPPORT SYSTEM",
+    tag: "AI SUPPORT SYSTEM",
   },
   {
-    icon: Headset,
-    label: "Smart Human Handoff",
-    desc: "If the request is complex or needs a personal touch, it is instantly routed to your staff.",
+    icon: FileSpreadsheet,
+    label: "Qualified & Logged",
+    desc: "Every inquiry, contact detail, and buyer requirement is automatically sorted and saved into one clean Google Sheet.",
     color: "#0ea5e9", // blue — execution
     bg: "rgba(14,165,233,0.12)",
     ring: "rgba(14,165,233,0.35)",
     shape: "circle",
-    tag: "ESCALATION",
+    tag: "AUTO-TRACKING",
   },
   {
-    icon: BadgeCheck,
-    label: "Zero Missed Guests",
-    desc: "Stop losing late-night inquiries to the resort down the street. Every single message is answered in seconds.",
+    icon: Headset,
+    label: "Smart Human Handoff",
+    desc: "Need a custom quote or personal call? You or your team get an instant alert with the full conversation summary.",
     color: "#22c55e", // green — success
     bg: "rgba(34,197,94,0.12)",
     ring: "rgba(34,197,94,0.35)",
     shape: "square",
-    tag: "24/7 COVERAGE",
+    tag: "TEAM ALERT",
   },
 ];
-
 
 const ShapeWrapper = ({
   shape,
@@ -65,8 +71,7 @@ const ShapeWrapper = ({
   ring: string;
   children: React.ReactNode;
 }) => {
-  const base =
-    "w-24 h-24 flex items-center justify-center relative backdrop-blur-md";
+  const base = "w-24 h-24 flex items-center justify-center relative backdrop-blur-md";
   const style = {
     background: `linear-gradient(135deg, ${bg}, rgba(255,255,255,0.02))`,
     border: `1.5px solid ${ring}`,
@@ -79,8 +84,7 @@ const ShapeWrapper = ({
         className={base}
         style={{
           ...style,
-          clipPath:
-            "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)",
+          clipPath: "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)",
         }}
       >
         {children}
@@ -128,13 +132,13 @@ const WorkflowSection = () => {
               · How It Works ·
             </span>
             <h2 className="section-heading mt-4 text-white">
-              From Trigger to{" "}
+              From First Message to{" "}
               <span className="bg-clip-text text-transparent bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-400">
-                Result
+                Organized Lead
               </span>
             </h2>
-            <p className="section-subheading mt-4 mx-auto text-slate-400">
-              Every automation I build follows a clear, reliable flow — designed for your specific business needs.
+            <p className="section-subheading mt-4 mx-auto text-slate-300 max-w-2xl">
+              Here is exactly what happens in the background the moment a customer reaches out—whether it&apos;s 2 PM on a busy Tuesday or 11 PM on a Sunday.
             </p>
           </div>
         </ScrollReveal>
@@ -189,7 +193,6 @@ const WorkflowSection = () => {
             />
           </div>
 
-
           <div className="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-6 relative z-10">
             {steps.map((step, index) => (
               <ScrollReveal key={step.label} delay={index * 0.12}>
@@ -203,7 +206,10 @@ const WorkflowSection = () => {
                     {/* Outer pulsing halo */}
                     <motion.div
                       className="absolute inset-0 -m-3 rounded-full"
-                      style={{ background: `radial-gradient(circle, ${step.color}55, transparent 70%)`, filter: "blur(14px)" }}
+                      style={{
+                        background: `radial-gradient(circle, ${step.color}55, transparent 70%)`,
+                        filter: "blur(14px)",
+                      }}
                       animate={{ scale: [1, 1.25, 1], opacity: [0.4, 0.8, 0.4] }}
                       transition={{ duration: 2.4, repeat: Infinity, delay: index * 0.4, ease: "easeInOut" }}
                     />
@@ -213,7 +219,10 @@ const WorkflowSection = () => {
                       <>
                         <motion.div
                           className="absolute inset-0 -m-8 rounded-full pointer-events-none"
-                          style={{ background: `radial-gradient(circle, ${step.color}66, transparent 70%)`, filter: "blur(26px)" }}
+                          style={{
+                            background: `radial-gradient(circle, ${step.color}66, transparent 70%)`,
+                            filter: "blur(26px)",
+                          }}
                           animate={{ scale: [1, 1.35, 1], opacity: [0.35, 0.85, 0.35] }}
                           transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
                         />
@@ -237,19 +246,17 @@ const WorkflowSection = () => {
                     >
                       <ShapeWrapper shape={step.shape} color={step.color} bg={step.bg} ring={step.ring}>
                         {index === 0 ? (
-                          <div className="flex flex-col items-center gap-1">
-                            <div className="flex items-center gap-1.5">
-                              <WhatsAppGlyph className="h-5 w-5" color="#25D366" />
-                              <Instagram className="h-5 w-5" style={{ color: "#E1306C" }} strokeWidth={2} />
-                            </div>
-                            <MessageSquare className="h-5 w-5" style={{ color: step.color }} strokeWidth={2} />
+                          <div className="grid grid-cols-2 gap-2 place-items-center">
+                            <WhatsAppGlyph className="h-4 w-4" color="#25D366" />
+                            <Instagram className="h-4 w-4" style={{ color: "#E1306C" }} strokeWidth={2} />
+                            <Mail className="h-4 w-4" style={{ color: "#38bdf8" }} strokeWidth={2} />
+                            <MessageSquare className="h-4 w-4" style={{ color: step.color }} strokeWidth={2} />
                           </div>
                         ) : (
                           <step.icon className="h-9 w-9" style={{ color: step.color }} strokeWidth={1.8} />
                         )}
                       </ShapeWrapper>
                     </motion.div>
-
 
                     {/* Step number badge */}
                     <motion.span
@@ -277,10 +284,18 @@ const WorkflowSection = () => {
                   {/* Mobile vertical connector */}
                   {index < steps.length - 1 && (
                     <div className="md:hidden w-[2px] h-10 relative overflow-hidden mb-3 rounded-full">
-                      <div className="absolute inset-0" style={{ background: `linear-gradient(to bottom, ${step.color}, ${steps[index + 1].color})`, opacity: 0.4 }} />
+                      <div
+                        className="absolute inset-0"
+                        style={{
+                          background: `linear-gradient(to bottom, ${step.color}, ${steps[index + 1].color})`,
+                          opacity: 0.4,
+                        }}
+                      />
                       <motion.div
                         className="absolute left-0 right-0 h-6"
-                        style={{ background: `linear-gradient(to bottom, transparent, ${step.color}, transparent)` }}
+                        style={{
+                          background: `linear-gradient(to bottom, transparent, ${step.color}, transparent)`,
+                        }}
                         animate={{ y: ["-24px", "44px"] }}
                         transition={{ duration: 1.6, repeat: Infinity, ease: "linear" }}
                       />
@@ -288,8 +303,12 @@ const WorkflowSection = () => {
                   )}
 
                   <span
-                    className="text-[10px] font-mono font-semibold tracking-[0.18em] mb-2 px-2 py-0.5 rounded inline-flex items-center gap-1.5"
-                    style={{ color: step.color, background: `${step.color}14`, border: `1px solid ${step.color}30` }}
+                    className="text-[10px] font-mono font-semibold tracking-[0.18em] mb-2 px-2.5 py-0.5 rounded inline-flex items-center gap-1.5"
+                    style={{
+                      color: step.color,
+                      background: `${step.color}14`,
+                      border: `1px solid ${step.color}30`,
+                    }}
                   >
                     {index === steps.length - 1 && (
                       <motion.span
@@ -303,7 +322,7 @@ const WorkflowSection = () => {
                   </span>
 
                   <h3 className="text-xl font-bold text-white mb-2">{step.label}</h3>
-                  <p className="text-sm text-slate-400 leading-relaxed max-w-[210px]">{step.desc}</p>
+                  <p className="text-sm text-slate-300 leading-relaxed max-w-[240px]">{step.desc}</p>
                 </div>
               </ScrollReveal>
             ))}
