@@ -7,7 +7,7 @@ import {
   Loader2,
   ArrowRight,
 } from "lucide-react";
-import brandLogo from "@/assets/GPFlow_icon.png";
+import gpflowIcon from "@/assets/gpflow-icon.png";
 
 // Paste your n8n Chat / Webhook Production URL here when ready
 // Expected request: POST { chatInput: string, sessionId: string }
@@ -29,10 +29,10 @@ const QUICK_PROMPTS = [
 const getFallbackReply = (input: string): string => {
   const q = input.toLowerCase();
   if (q.includes("whatsapp") || q.includes("web")) {
-    return "I build 24/7 AI support systems on WhatsApp, your website, or both—answering customer questions in multiple languages using your approved business details, logging leads to Google Sheets, and escalating urgent requests to your team.";
+    return "I build 24/7 AI support systems on WhatsApp, your website, or both—answering customer questions using your approved business details, logging leads, and escalating urgent requests to your team.";
   }
   if (q.includes("rag") || q.includes("document")) {
-    return "RAG (Retrieval-Augmented Generation) locks the AI strictly to your own business documents, pricing, and FAQs. Instead of guessing like generic chatbots, it only answers using your approved information.";
+    return "RAG-powered workflows lock the AI strictly to your own business documents, pricing, and FAQs. Instead of guessing like generic chatbots, it answers naturally using your approved information.";
   }
   if (q.includes("pilot") || q.includes("price") || q.includes("cost")) {
     return "Every workflow is tailored to your business requirements. Share what you want to automate in the contact form below, and Ganesh will get back to you within 24 hours with a clear plan.";
@@ -143,15 +143,15 @@ const ChatWidget = () => {
               maxHeight: "min(560px, calc(100vh - 6.5rem))",
             }}
           >
-            {/* Header with Actual Brand Logo */}
+            {/* Header */}
             <div className="px-5 py-4 flex items-center justify-between bg-white/[0.02] border-b border-white/[0.07]">
               <div className="flex items-center gap-3">
                 <div className="relative">
-                  <div className="w-10 h-10 rounded-full bg-[#020617] border border-cyan-400/35 p-1.5 flex items-center justify-center overflow-hidden shadow-[0_0_16px_rgba(14,165,233,0.2)]">
+                  <div className="w-10 h-10 rounded-full border border-cyan-400/40 overflow-hidden shadow-[0_0_16px_rgba(14,165,233,0.25)]">
                     <img
-                      src={brandLogo}
+                      src={gpflowIcon}
                       alt="GPFlowAI"
-                      className="w-full h-full object-contain"
+                      className="w-full h-full object-cover"
                     />
                   </div>
                   <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#0b1120]" />
@@ -186,11 +186,11 @@ const ChatWidget = () => {
                   }`}
                 >
                   {msg.role === "assistant" && (
-                    <div className="w-6 h-6 rounded-full bg-[#020617] border border-cyan-400/30 p-1 flex items-center justify-center shrink-0 mb-0.5 overflow-hidden">
+                    <div className="w-6 h-6 rounded-full border border-cyan-400/35 overflow-hidden shrink-0 mb-0.5">
                       <img
-                        src={brandLogo}
+                        src={gpflowIcon}
                         alt="GPFlowAI"
-                        className="w-full h-full object-contain"
+                        className="w-full h-full object-cover"
                       />
                     </div>
                   )}
@@ -234,11 +234,11 @@ const ChatWidget = () => {
 
               {loading && (
                 <div className="flex items-end gap-2.5 justify-start">
-                  <div className="w-6 h-6 rounded-full bg-[#020617] border border-cyan-400/30 p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                  <div className="w-6 h-6 rounded-full border border-cyan-400/35 overflow-hidden shrink-0">
                     <img
-                      src={brandLogo}
+                      src={gpflowIcon}
                       alt="GPFlowAI"
-                      className="w-full h-full object-contain"
+                      className="w-full h-full object-cover"
                     />
                   </div>
                   <div className="px-3.5 py-2.5 rounded-2xl rounded-bl-md bg-white/[0.05] text-slate-300 text-xs flex items-center gap-2">
