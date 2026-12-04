@@ -9,8 +9,15 @@ import AboutSection from "@/components/AboutSection";
 import ContactSection from "@/components/ContactSection";
 import FooterSection from "@/components/FooterSection";
 import ConnectorBridge from "@/components/ConnectorBridge";
+import ChatWidget from "@/components/ChatWidget";
 
-const SectionDivider = ({ accent = "rgba(14,165,233,0.08)", lineColor = "rgba(14,165,233,0.3)" }: { accent?: string; lineColor?: string }) => (
+const SectionDivider = ({
+  accent = "rgba(14,165,233,0.08)",
+  lineColor = "rgba(14,165,233,0.3)",
+}: {
+  accent?: string;
+  lineColor?: string;
+}) => (
   <div className="relative h-16 md:h-24 overflow-hidden" style={{ background: "#020617" }}>
     {/* Central glow */}
     <div
@@ -55,6 +62,7 @@ const Index = () => {
       </div>
       <ContactSection />
       <FooterSection />
+      <ChatWidget />
     </div>
   );
 };
