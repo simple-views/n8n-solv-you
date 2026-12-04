@@ -4,10 +4,10 @@ import {
   MessageSquare,
   X,
   ArrowUp,
-  Sparkles,
   Loader2,
   ArrowRight,
 } from "lucide-react";
+import brandLogo from "@/assets/GPFlow_Prof.png"; // <-- Update this filename to match your actual logo in src/assets/
 
 // Paste your n8n Chat / Webhook Production URL here when ready
 // Expected request: POST { chatInput: string, sessionId: string }
@@ -135,25 +135,24 @@ const ChatWidget = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.96 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-3 w-[calc(100vw-2rem)] sm:w-[380px] rounded-3xl overflow-hidden flex flex-col border border-white/[0.08]"
+            className="mb-3 w-[calc(100vw-2rem)] sm:w-[380px] rounded-3xl overflow-hidden flex flex-col border border-white/[0.1]"
             style={{
               background: "linear-gradient(180deg, #0b1120 0%, #060a14 100%)",
               boxShadow:
-                "0 24px 70px -12px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(56, 189, 248, 0.08)",
+                "0 24px 70px -12px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(56, 189, 248, 0.1)",
               maxHeight: "min(560px, calc(100vh - 6.5rem))",
             }}
           >
-            {/* Header */}
-            <div className="px-5 py-4 flex items-center justify-between bg-white/[0.02] border-b border-white/[0.06]">
+            {/* Header with Actual Brand Logo */}
+            <div className="px-5 py-4 flex items-center justify-between bg-white/[0.02] border-b border-white/[0.07]">
               <div className="flex items-center gap-3">
                 <div className="relative">
-                  <div
-                    className="w-9 h-9 rounded-full flex items-center justify-center"
-                    style={{
-                      background: "linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%)",
-                    }}
-                  >
-                    <Sparkles className="w-4 h-4 text-white" />
+                  <div className="w-10 h-10 rounded-full bg-[#020617] border border-cyan-400/35 p-1.5 flex items-center justify-center overflow-hidden shadow-[0_0_16px_rgba(14,165,233,0.2)]">
+                    <img
+                      src={brandLogo}
+                      alt="GPFlowAI"
+                      className="w-full h-full object-contain"
+                    />
                   </div>
                   <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#0b1120]" />
                 </div>
@@ -171,7 +170,7 @@ const ChatWidget = () => {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close chat"
-                className="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/[0.07] transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -187,8 +186,12 @@ const ChatWidget = () => {
                   }`}
                 >
                   {msg.role === "assistant" && (
-                    <div className="w-6 h-6 rounded-full bg-cyan-500/15 border border-cyan-400/25 flex items-center justify-center shrink-0 mb-0.5">
-                      <Sparkles className="w-3 h-3 text-cyan-400" />
+                    <div className="w-6 h-6 rounded-full bg-[#020617] border border-cyan-400/30 p-1 flex items-center justify-center shrink-0 mb-0.5 overflow-hidden">
+                      <img
+                        src={brandLogo}
+                        alt="GPFlowAI"
+                        className="w-full h-full object-contain"
+                      />
                     </div>
                   )}
 
@@ -212,7 +215,7 @@ const ChatWidget = () => {
                 </div>
               ))}
 
-              {/* Sleek Quick-Prompt Rows (shown before first user message) */}
+              {/* Quick-Prompt Rows */}
               {messages.length === 1 && (
                 <div className="pt-1 pl-8 space-y-2">
                   {QUICK_PROMPTS.map((prompt) => (
@@ -220,10 +223,10 @@ const ChatWidget = () => {
                       key={prompt}
                       type="button"
                       onClick={() => sendMessage(prompt)}
-                      className="w-full group flex items-center justify-between gap-2 text-left text-xs px-3.5 py-2.5 rounded-xl bg-white/[0.03] hover:bg-cyan-500/[0.1] border border-white/[0.07] hover:border-cyan-400/30 text-slate-300 hover:text-white transition-all duration-200 cursor-pointer"
+                      className="w-full group flex items-center justify-between gap-2 text-left text-xs px-3.5 py-2.5 rounded-xl bg-white/[0.03] hover:bg-cyan-500/[0.1] border border-white/[0.08] hover:border-cyan-400/35 text-slate-200 hover:text-white transition-all duration-200 cursor-pointer"
                     >
                       <span>{prompt}</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-cyan-400 group-hover:translate-x-0.5 transition-all shrink-0" />
+                      <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-cyan-400 group-hover:translate-x-0.5 transition-all shrink-0" />
                     </button>
                   ))}
                 </div>
@@ -231,10 +234,14 @@ const ChatWidget = () => {
 
               {loading && (
                 <div className="flex items-end gap-2.5 justify-start">
-                  <div className="w-6 h-6 rounded-full bg-cyan-500/15 border border-cyan-400/25 flex items-center justify-center shrink-0">
-                    <Sparkles className="w-3 h-3 text-cyan-400" />
+                  <div className="w-6 h-6 rounded-full bg-[#020617] border border-cyan-400/30 p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                    <img
+                      src={brandLogo}
+                      alt="GPFlowAI"
+                      className="w-full h-full object-contain"
+                    />
                   </div>
-                  <div className="px-3.5 py-2.5 rounded-2xl rounded-bl-md bg-white/[0.05] text-slate-400 text-xs flex items-center gap-2">
+                  <div className="px-3.5 py-2.5 rounded-2xl rounded-bl-md bg-white/[0.05] text-slate-300 text-xs flex items-center gap-2">
                     <Loader2 className="w-3.5 h-3.5 animate-spin text-cyan-400" />
                     Typing...
                   </div>
@@ -244,11 +251,11 @@ const ChatWidget = () => {
               <div ref={bottomRef} />
             </div>
 
-            {/* Unified Capsule Input + Subtle Footer Link */}
-            <div className="px-4 pb-3.5 pt-2">
+            {/* Unified Capsule Input + Clear High-Contrast Footer Link */}
+            <div className="px-4 pb-4 pt-2">
               <form
                 onSubmit={handleSubmit}
-                className="flex items-center gap-2 rounded-2xl bg-white/[0.05] border border-white/[0.09] focus-within:border-cyan-400/45 focus-within:bg-white/[0.07] pl-4 pr-1.5 py-1.5 transition-all"
+                className="flex items-center gap-2 rounded-2xl bg-white/[0.06] border border-white/[0.1] focus-within:border-cyan-400/50 focus-within:bg-white/[0.08] pl-4 pr-1.5 py-1.5 transition-all"
               >
                 <input
                   type="text"
@@ -256,13 +263,13 @@ const ChatWidget = () => {
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Ask a question..."
                   maxLength={500}
-                  className="flex-1 bg-transparent text-[13.5px] text-white placeholder:text-slate-500 focus:outline-none py-1.5"
+                  className="flex-1 bg-transparent text-[13.5px] text-white placeholder:text-slate-400 focus:outline-none py-1.5"
                 />
                 <button
                   type="submit"
                   disabled={loading || !input.trim()}
                   aria-label="Send message"
-                  className="w-8 h-8 rounded-xl flex items-center justify-center text-white disabled:opacity-30 transition-all cursor-pointer shrink-0"
+                  className="w-8 h-8 rounded-xl flex items-center justify-center text-white disabled:opacity-35 transition-all cursor-pointer shrink-0"
                   style={{
                     background: "linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%)",
                   }}
@@ -271,13 +278,16 @@ const ChatWidget = () => {
                 </button>
               </form>
 
-              <div className="mt-2.5 flex items-center justify-center">
+              <div className="mt-3 flex items-center justify-center">
                 <button
                   type="button"
                   onClick={scrollToContact}
-                  className="text-[11px] text-slate-500 hover:text-cyan-400 transition-colors cursor-pointer"
+                  className="text-xs text-slate-300 hover:text-white transition-colors cursor-pointer"
                 >
-                  Need a custom workflow? <span className="underline underline-offset-2">Send an inquiry</span>
+                  Need a custom workflow?{" "}
+                  <span className="text-cyan-400 font-medium underline underline-offset-4 hover:text-cyan-300">
+                    Send an inquiry →
+                  </span>
                 </button>
               </div>
             </div>
