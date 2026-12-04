@@ -7,7 +7,6 @@ import WorkflowSection from "@/components/WorkflowSection";
 import PortfolioSection from "@/components/PortfolioSection";
 import AboutSection from "@/components/AboutSection";
 import ContactSection from "@/components/ContactSection";
-import CTASection from "@/components/CTASection";
 import FooterSection from "@/components/FooterSection";
 import ConnectorBridge from "@/components/ConnectorBridge";
 
@@ -55,7 +54,6 @@ const Index = () => {
         <AboutSection />
       </div>
       <ContactSection />
-      <CTASection />
       <FooterSection />
     </div>
   );
