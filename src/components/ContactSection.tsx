@@ -333,10 +333,10 @@ const ContactSection = () => {
                       />
                     </div>
 
-                    {/* Optional Problem Box */}
+                    {/* Optional Requirement Box */}
                     <div className="space-y-2">
                       <Label htmlFor="message" className="text-slate-200 text-sm">
-                        What&apos;s slowing your team down?{" "}
+                        Tell me about your requirement{" "}
                         <span className="text-slate-400 font-normal">(Optional)</span>
                       </Label>
                       <Textarea
