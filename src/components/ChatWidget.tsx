@@ -7,7 +7,7 @@ import {
   Loader2,
   ArrowRight,
 } from "lucide-react";
-import brandLogo from "@/assets/src/assets/GPFlow_icon.png"; // <-- Update this filename to match your actual logo in src/assets/
+import brandLogo from "@/assets/GPFlow_icon.png";
 
 // Paste your n8n Chat / Webhook Production URL here when ready
 // Expected request: POST { chatInput: string, sessionId: string }
