@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Send, Loader2, CheckCircle2, Sparkles, Clock, RotateCcw } from "lucide-react";
+import { Send, Loader2, CheckCircle2, MessageCircle, Clock, RotateCcw } from "lucide-react";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -157,7 +157,7 @@ const ContactSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <Sparkles className="h-3.5 w-3.5 text-cyan-400" />
+              <MessageCircle className="h-3.5 w-3.5 text-cyan-400" />
               Get in Touch
             </motion.div>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold font-display text-white mb-3 tracking-tight">
@@ -327,7 +327,7 @@ const ContactSection = () => {
                         type="tel"
                         value={form.phone}
                         onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                        placeholder="e.g., +91 98765 43210 (if you prefer a quick call or WhatsApp)"
+                        placeholder="+91 98765 43210"
                         maxLength={25}
                         className="input-glow bg-white/5 border-white/10 text-white placeholder:text-slate-500 focus:border-cyan-400/50 transition-all duration-200"
                       />
