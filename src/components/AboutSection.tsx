@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { Webhook, Cpu, CheckCircle2, Zap, Sparkles } from "lucide-react";
+import { Webhook, Cpu, CheckCircle2, Sparkles } from "lucide-react";
 import ganeshPhoto from "@/assets/ganesh-photo.jpeg";
 
 const H = ({ children }: { children: React.ReactNode }) => (
@@ -79,22 +79,44 @@ const AboutSection = () => {
           viewport={{ once: true }}
           className="text-center mb-14"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/5 backdrop-blur-md mb-5">
-            <Zap className="w-3.5 h-3.5 text-cyan-400" />
-            <span
-              className="text-xs uppercase tracking-[0.2em] text-cyan-300"
-              style={{ fontFamily: "'Manrope', sans-serif" }}
-            >
-              About Me
-            </span>
+          {/* Glowing THE BUILDER badge (no icon) */}
+          <div className="relative inline-flex items-center justify-center mb-6">
+            {/* Soft outer ambient glow */}
+            <motion.div
+              className="absolute -inset-1 rounded-full bg-gradient-to-r from-cyan-500/40 via-blue-500/40 to-cyan-400/40 blur-md pointer-events-none"
+              animate={{ opacity: [0.45, 0.85, 0.45] }}
+              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+            />
+
+            {/* Pill container */}
+            <div className="relative overflow-hidden px-5 py-1.5 rounded-full border border-cyan-400/50 bg-[#051525]/90 backdrop-blur-md shadow-[0_0_24px_rgba(6,182,212,0.35),inset_0_1px_0_rgba(255,255,255,0.2)]">
+              {/* Subtle animated light sweep */}
+              <motion.div
+                className="absolute inset-0 w-1/2 bg-gradient-to-r from-transparent via-cyan-300/25 to-transparent skew-x-[-20deg] pointer-events-none"
+                animate={{ x: ["-150%", "300%"] }}
+                transition={{
+                  duration: 3.2,
+                  repeat: Infinity,
+                  repeatDelay: 2.5,
+                  ease: "easeInOut",
+                }}
+              />
+              <span
+                className="relative z-10 text-xs font-semibold uppercase tracking-[0.28em] text-cyan-200 drop-shadow-[0_0_8px_rgba(34,211,238,0.75)]"
+                style={{ fontFamily: "'Manrope', sans-serif" }}
+              >
+                The Builder
+              </span>
+            </div>
           </div>
+
           <h2
             className="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight"
             style={{ fontFamily: "'Manrope', sans-serif" }}
           >
-            About{" "}
+            Meet{" "}
             <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-500">
-              The Builder
+              Ganesh Patil
             </span>
           </h2>
         </motion.div>
