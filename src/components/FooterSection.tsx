@@ -30,7 +30,7 @@ const FooterSection = () => {
               className="h-20 w-auto max-w-full object-contain md:h-24"
             />
             <p className="text-slate-400 text-sm max-w-sm leading-relaxed">
-              Custom, done-for-you AI support systems across WhatsApp, Website Chat, and Email.
+              Custom, Done-for-you AI-powered customer support across WhatsApp, Website Chat, and Email.
             </p>
           </div>
 
