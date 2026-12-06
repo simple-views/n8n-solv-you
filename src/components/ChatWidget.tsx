@@ -7,12 +7,14 @@ import {
   Loader2,
   ArrowRight,
 } from "lucide-react";
+import { FunctionsHttpError } from "@supabase/supabase-js";
 import gpflowIcon from "@/assets/gpflow-icon.png";
-
-// Paste your n8n Chat / Webhook Production URL here when ready
-// Expected request: POST { chatInput: string, sessionId: string }
-// Expected response: { output: string } or { reply: string }
-const N8N_CHAT_WEBHOOK_URL = "";
+import { supabase } from "@/integrations/supabase/client";
+import {
+  createN8nChatRequestBody,
+  getChatSessionId,
+  getN8nReply,
+} from "@/lib/chatSession";
 
 interface Message {
   id: string;
@@ -26,25 +28,40 @@ const QUICK_PROMPTS = [
   "Can I start with a pilot?",
 ];
 
-const getFallbackReply = (input: string): string => {
-  const q = input.toLowerCase();
-  if (q.includes("whatsapp") || q.includes("web")) {
-    return "I build 24/7 AI support systems on WhatsApp, your website, or both—answering customer questions using your approved business details, logging leads, and escalating urgent requests to your team.";
+const getFunctionErrorMessage = async (error: FunctionsHttpError) => {
+  let responseBody = "";
+  try {
+    responseBody = await error.context.text();
+  } catch {
+    return error.message;
   }
-  if (q.includes("rag") || q.includes("document")) {
-    return "RAG-powered workflows lock the AI strictly to your own business documents, pricing, and FAQs. Instead of guessing like generic chatbots, it answers naturally using your approved information.";
+
+  if (!responseBody) return error.message;
+
+  try {
+    const parsed: unknown = JSON.parse(responseBody);
+    if (typeof parsed === "object" && parsed !== null) {
+      if ("error" in parsed && typeof parsed.error === "string") return parsed.error;
+      if ("message" in parsed && typeof parsed.message === "string") return parsed.message;
+    }
+  } catch {
+    // Keep the original response body visible for debugging.
   }
-  if (q.includes("pilot") || q.includes("price") || q.includes("cost")) {
-    return "Every workflow is tailored to your business requirements. Share what you want to automate in the contact form below, and Ganesh will get back to you within 24 hours with a clear plan.";
-  }
-  return "Thanks for reaching out! My live AI agent is being connected shortly. Drop your details in the contact form below and Ganesh will reply personally within 24 hours.";
+
+  return responseBody;
 };
 
 const ChatWidget = () => {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [sessionId] = useState(() => `web_${Math.random().toString(36).slice(2, 11)}`);
+  const [sessionId] = useState(() => {
+    try {
+      return getChatSessionId(window.sessionStorage);
+    } catch {
+      return `gpflowai_${crypto.randomUUID()}`;
+    }
+  });
   const [messages, setMessages] = useState<Message[]>([
     {
       id: "welcome",
@@ -74,41 +91,29 @@ const ChatWidget = () => {
     setLoading(true);
 
     try {
-      let replyText = "";
+      const { data, error } = await supabase.functions.invoke<unknown>("n8n-chat-proxy", {
+        body: createN8nChatRequestBody(trimmed, sessionId),
+      });
 
-      if (N8N_CHAT_WEBHOOK_URL) {
-        const res = await fetch(N8N_CHAT_WEBHOOK_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            chatInput: trimmed,
-            sessionId,
-          }),
-        });
-
-        if (!res.ok) throw new Error("Webhook request failed");
-        const data = await res.json();
-        replyText =
-          data.output ||
-          data.reply ||
-          data.text ||
-          "Thanks for your message! Ganesh will get back to you shortly.";
-      } else {
-        await new Promise((r) => setTimeout(r, 500));
-        replyText = getFallbackReply(trimmed);
+      if (error) {
+        const message = error instanceof FunctionsHttpError
+          ? await getFunctionErrorMessage(error)
+          : error.message;
+        throw new Error(message);
       }
 
       setMessages((prev) => [
         ...prev,
-        { id: `${Date.now()}_bot`, role: "assistant", text: replyText },
+        { id: `${Date.now()}_bot`, role: "assistant", text: getN8nReply(data) },
       ]);
-    } catch {
+    } catch (error) {
+      const errorText = error instanceof Error ? error.message : String(error);
       setMessages((prev) => [
         ...prev,
         {
           id: `${Date.now()}_err`,
           role: "assistant",
-          text: "I'm having trouble connecting right now. Please use the contact form below and Ganesh will reply within 24 hours.",
+          text: errorText || "Unknown error",
         },
       ]);
     } finally {
