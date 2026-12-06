@@ -143,7 +143,7 @@ const HeroSection = () => {
     {/* Clean Inline Benefit Tag */}
     <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-sky-500/10 border border-sky-400/25 text-sky-300">
       <span className="h-1.5 w-1.5 rounded-full bg-sky-400 animate-pulse" />
-      Zero Expensive SaaS Markups
+      No Expensive SaaS • No New Hire
     </div>
   </div>
 </motion.div>
