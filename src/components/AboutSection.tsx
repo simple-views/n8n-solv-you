@@ -79,25 +79,40 @@ const AboutSection = () => {
           viewport={{ once: true }}
           className="text-center mb-14"
         >
-          {/* Section header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-14"
-        >
-          {/* PASTE THE NEW BADGE BLOCK HERE */}
+          {/* Glowing THE BUILDER badge (high contrast) */}
+          <div className="relative inline-flex items-center justify-center mb-6">
+            {/* Outer ambient glow */}
+            <motion.div
+              className="absolute -inset-1 rounded-full bg-gradient-to-r from-cyan-400/50 via-blue-500/50 to-cyan-400/50 blur-md pointer-events-none"
+              animate={{ opacity: [0.5, 0.9, 0.5] }}
+              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+            />
 
-          <h2
-            className="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight"
-            style={{ fontFamily: "'Manrope', sans-serif" }}
-          >
-            Meet{" "}
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-500">
-              Ganesh Patil
-            </span>
-          </h2>
-        </motion.div>
+            {/* Pill container */}
+            <div className="relative overflow-hidden px-6 py-2 rounded-full border border-cyan-400/70 bg-[#06182c] backdrop-blur-md shadow-[0_0_28px_rgba(6,182,212,0.45),inset_0_1px_0_rgba(255,255,255,0.25)]">
+              {/* Subtle animated light sweep */}
+              <motion.div
+                className="absolute inset-0 w-1/2 bg-gradient-to-r from-transparent via-cyan-300/30 to-transparent skew-x-[-20deg] pointer-events-none"
+                animate={{ x: ["-150%", "300%"] }}
+                transition={{
+                  duration: 3.2,
+                  repeat: Infinity,
+                  repeatDelay: 2.5,
+                  ease: "easeInOut",
+                }}
+              />
+              <span
+                className="relative z-10 text-xs sm:text-sm font-bold uppercase tracking-[0.28em] text-white"
+                style={{
+                  fontFamily: "'Manrope', sans-serif",
+                  textShadow: "0 0 12px rgba(34, 211, 238, 0.9)",
+                }}
+              >
+                The Builder
+              </span>
+            </div>
+          </div>
+
           <h2
             className="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight"
             style={{ fontFamily: "'Manrope', sans-serif" }}
