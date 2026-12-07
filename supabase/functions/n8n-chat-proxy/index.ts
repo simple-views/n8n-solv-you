@@ -1,8 +1,8 @@
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { z } from "npm:zod@3.25.76";
 
-const N8N_TEST_WEBHOOK_URL =
-  "https://n8n-k1na.srv2244612.hstgr.cloud/webhook-test/website-webhook";
+const N8N_PRODUCTION_WEBHOOK_URL =
+  "https://n8n-k1na.srv2244612.hstgr.cloud/webhook/website-webhook";
 
 const ChatRequestSchema = z.object({
   message: z.string().trim().min(1).max(500),
@@ -34,7 +34,7 @@ Deno.serve(async (req: Request) => {
   }
 
   try {
-    const webhookResponse = await fetch(N8N_TEST_WEBHOOK_URL, {
+    const webhookResponse = await fetch(N8N_PRODUCTION_WEBHOOK_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
