@@ -342,7 +342,7 @@ const ChatWidget = () => {
         )}
       </AnimatePresence>
 
-      {/* Floating Toggle Button (Human Avatar + Calm Status Pill) */}
+      {/* Floating Toggle Button (Speech-Bubble Avatar) */}
       <motion.button
         type="button"
         onClick={() => {
@@ -350,37 +350,25 @@ const ChatWidget = () => {
           setOpen((prev) => !prev);
         }}
         aria-label={open ? "Close chat" : "Open support chat"}
-        whileHover={{ scale: 1.03 }}
-        whileTap={{ scale: 0.97 }}
-        className="pointer-events-auto flex items-center gap-2.5 rounded-full border border-cyan-400/35 bg-[#0b1120]/95 pl-1.5 pr-4 py-1.5 text-left text-white shadow-[0_10px_30px_rgba(2,6,23,0.85),0_0_20px_rgba(14,165,233,0.18)] backdrop-blur-md transition-colors hover:border-cyan-400/60 cursor-pointer"
+        whileHover={{ scale: 1.06 }}
+        whileTap={{ scale: 0.95 }}
+        className="pointer-events-auto relative flex h-13 w-13 sm:h-14 sm:w-14 items-center justify-center rounded-full rounded-br-sm border-2 border-cyan-400/60 bg-[#0b1120] p-0.5 shadow-[0_10px_28px_rgba(2,6,23,0.85),0_0_20px_rgba(14,165,233,0.28)] transition-colors hover:border-cyan-300 cursor-pointer"
       >
-        {/* Human Support Avatar */}
-        <div className="relative h-10 w-10 sm:h-11 sm:w-11 shrink-0 rounded-full overflow-hidden ring-2 ring-cyan-400/40 bg-[#071329]">
-          <img
-            src={supportAvatar}
-            alt="GPFlowAI Support"
-            className="h-full w-full object-cover scale-105"
-          />
-        </div>
-
-        {/* Two-Line Label with Steady Green Dot */}
         {open ? (
-          <div className="flex items-center gap-1.5 pr-1">
-            <span className="text-xs sm:text-sm font-medium text-slate-200">
-              Close
-            </span>
-            <X className="h-4 w-4 text-slate-400" />
-          </div>
+          <X className="h-5 w-5 text-white" />
         ) : (
-          <div className="flex flex-col leading-tight">
-            <span className="text-xs sm:text-[13.5px] font-semibold text-white tracking-tight">
-              Quick Question?
-            </span>
-            <span className="mt-0.5 flex items-center gap-1.5 text-[10.5px] sm:text-[11px] font-medium text-slate-300">
-              <span className="h-2 w-2 rounded-full bg-emerald-400 shrink-0" />
-              Online 24/7
-            </span>
+          <div className="h-full w-full overflow-hidden rounded-full rounded-br-[2px]">
+            <img
+              src={supportAvatar}
+              alt="GPFlowAI Support"
+              className="h-full w-full object-cover scale-110"
+            />
           </div>
+        )}
+
+        {/* Calm Online Green Dot */}
+        {!open && (
+          <span className="absolute -top-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-[#060a14] bg-emerald-400 animate-pulse" />
         )}
       </motion.button>
     </div>
