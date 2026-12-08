@@ -5,10 +5,10 @@ import {
   ArrowUp,
   Loader2,
   ArrowRight,
-  Sparkles,
 } from "lucide-react";
 import { FunctionsHttpError } from "@supabase/supabase-js";
 import gpflowIcon from "@/assets/gpflow-icon.png";
+import supportAvatar from "@/assets/support-avatar.png";
 import { supabase } from "@/integrations/supabase/client";
 import {
   createN8nChatRequestBody,
@@ -143,7 +143,7 @@ const ChatWidget = () => {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end pointer-events-none">
+    <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 flex flex-col items-end pointer-events-none">
       <AnimatePresence>
         {open && (
           <motion.div
@@ -318,7 +318,7 @@ const ChatWidget = () => {
             initial={{ opacity: 0, y: 10, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.95 }}
-            className="hidden sm:block pointer-events-auto relative mb-3 max-w-[235px] rounded-2xl rounded-br-sm border border-cyan-400/30 bg-slate-900/95 px-3.5 py-2.5 text-xs text-slate-200 shadow-[0_10px_30px_rgba(14,165,233,0.25)] backdrop-blur-md"
+            className="hidden sm:block pointer-events-auto relative mb-3 max-w-[235px] rounded-2xl rounded-br-sm border border-cyan-400/30 bg-slate-900/95 px-3.5 py-2.5 text-xs text-slate-200 shadow-[0_10px_30px_rgba(14,165,233,0.2)] backdrop-blur-md"
           >
             <button
               type="button"
@@ -342,7 +342,7 @@ const ChatWidget = () => {
         )}
       </AnimatePresence>
 
-      {/* Floating Toggle Button */}
+      {/* Floating Toggle Button (Human Avatar + Calm Status Pill) */}
       <motion.button
         type="button"
         onClick={() => {
@@ -350,33 +350,37 @@ const ChatWidget = () => {
           setOpen((prev) => !prev);
         }}
         aria-label={open ? "Close chat" : "Open support chat"}
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        className="pointer-events-auto group relative flex items-center gap-2.5 rounded-full p-3.5 sm:px-5 sm:py-3.5 text-white shadow-[0_0_25px_rgba(14,165,233,0.45)] transition-all duration-300 hover:shadow-[0_0_35px_rgba(99,102,241,0.65)] cursor-pointer"
-        style={{
-          background: "linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%)",
-        }}
+        whileHover={{ scale: 1.03 }}
+        whileTap={{ scale: 0.97 }}
+        className="pointer-events-auto flex items-center gap-2.5 rounded-full border border-cyan-400/35 bg-[#0b1120]/95 pl-1.5 pr-4 py-1.5 text-left text-white shadow-[0_10px_30px_rgba(2,6,23,0.85),0_0_20px_rgba(14,165,233,0.18)] backdrop-blur-md transition-colors hover:border-cyan-400/60 cursor-pointer"
       >
-        {/* Soft pulsing ring when closed */}
-        {!open && (
-          <span className="pointer-events-none absolute inset-0 rounded-full bg-cyan-400/30 animate-ping opacity-40" />
-        )}
+        {/* Human Support Avatar */}
+        <div className="relative h-10 w-10 sm:h-11 sm:w-11 shrink-0 rounded-full overflow-hidden ring-2 ring-cyan-400/40 bg-[#071329]">
+          <img
+            src={supportAvatar}
+            alt="GPFlowAI Support"
+            className="h-full w-full object-cover scale-105"
+          />
+        </div>
 
-        {/* Online green dot */}
-        <span className="absolute -top-0.5 -right-0.5 flex h-3.5 w-3.5">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-          <span className="relative inline-flex h-3.5 w-3.5 rounded-full border-2 border-[#020617] bg-emerald-400" />
-        </span>
-
+        {/* Two-Line Label with Steady Green Dot */}
         {open ? (
-          <X className="h-5 w-5 relative z-10" />
+          <div className="flex items-center gap-1.5 pr-1">
+            <span className="text-xs sm:text-sm font-medium text-slate-200">
+              Close
+            </span>
+            <X className="h-4 w-4 text-slate-400" />
+          </div>
         ) : (
-          <>
-            <Sparkles className="h-5 w-5 relative z-10 text-cyan-100" />
-            <span className="hidden sm:inline text-sm font-semibold tracking-wide relative z-10">
+          <div className="flex flex-col leading-tight">
+            <span className="text-xs sm:text-[13.5px] font-semibold text-white tracking-tight">
               Quick Question?
             </span>
-          </>
+            <span className="mt-0.5 flex items-center gap-1.5 text-[10.5px] sm:text-[11px] font-medium text-slate-300">
+              <span className="h-2 w-2 rounded-full bg-emerald-400 shrink-0" />
+              Online 24/7
+            </span>
+          </div>
         )}
       </motion.button>
     </div>
