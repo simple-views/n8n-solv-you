@@ -24,8 +24,7 @@ interface Message {
 
 const QUICK_PROMPTS = [
   "How does WhatsApp automation work?",
-  "What is a RAG-powered system?",
-  "Can I start with a pilot?",
+  "Is my WhatsApp number safe from bans?",
 ];
 
 const getFunctionErrorMessage = async (error: FunctionsHttpError) => {
@@ -66,7 +65,7 @@ const ChatWidget = () => {
     {
       id: "welcome",
       role: "assistant",
-      text: "Hi! I'm the GPFlowAI Assistant. Ask me anything about WhatsApp, Email, or Website automation.",
+      text: "Hi! Thanks for connecting with GPFlowAI. Ask me anything about how we build custom WhatsApp, Website, or Email support workflows for your business.",
     },
   ]);
 
@@ -166,7 +165,7 @@ const ChatWidget = () => {
                     GPFlowAI
                   </h4>
                   <p className="text-[11px] text-slate-400">
-                    AI Automation Assistant
+                    Online • Instant Support
                   </p>
                 </div>
               </div>
@@ -201,7 +200,7 @@ const ChatWidget = () => {
                   )}
 
                   <div
-                    className={`max-w-[82%] px-3.5 py-2.5 text-[13.5px] leading-relaxed ${
+                    className={`max-w-[82%] px-3.5 py-2.5 text-[13.5px] leading-relaxed whitespace-pre-line ${
                       msg.role === "user"
                         ? "rounded-2xl rounded-br-md text-white"
                         : "rounded-2xl rounded-bl-md bg-white/[0.05] text-slate-200"
