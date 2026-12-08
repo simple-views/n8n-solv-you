@@ -342,33 +342,36 @@ const ChatWidget = () => {
         )}
       </AnimatePresence>
 
-      {/* Floating Toggle Button (Speech-Bubble Avatar) */}
+      {/* Floating Toggle Button (Pre-Styled Chat Bubble Avatar + 24/7 Badge) */}
       <motion.button
         type="button"
         onClick={() => {
           setShowNudge(false);
           setOpen((prev) => !prev);
         }}
-        aria-label={open ? "Close chat" : "Open support chat"}
+        aria-label={open ? "Close chat" : "Open 24/7 support chat"}
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.95 }}
-        className="pointer-events-auto relative flex h-13 w-13 sm:h-14 sm:w-14 items-center justify-center rounded-full rounded-br-sm border-2 border-cyan-400/60 bg-[#0b1120] p-0.5 shadow-[0_10px_28px_rgba(2,6,23,0.85),0_0_20px_rgba(14,165,233,0.28)] transition-colors hover:border-cyan-300 cursor-pointer"
+        className="pointer-events-auto relative flex items-center justify-center cursor-pointer"
       >
         {open ? (
-          <X className="h-5 w-5 text-white" />
+          <div className="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full border border-cyan-400/40 bg-[#0b1120] text-white shadow-[0_8px_25px_rgba(2,6,23,0.85)]">
+            <X className="h-5 w-5" />
+          </div>
         ) : (
-          <div className="h-full w-full overflow-hidden rounded-full rounded-br-[2px]">
+          <div className="relative h-14 w-14 sm:h-16 sm:w-16">
             <img
               src={supportAvatar}
-              alt="GPFlowAI Support"
-              className="h-full w-full object-cover scale-110"
+              alt="GPFlowAI 24/7 Support"
+              className="h-full w-full object-contain mix-blend-screen drop-shadow-[0_6px_18px_rgba(14,165,233,0.35)]"
             />
-          </div>
-        )}
 
-        {/* Calm Online Green Dot */}
-        {!open && (
-          <span className="absolute -top-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-[#060a14] bg-emerald-400 animate-pulse" />
+            {/* Compact 24/7 + Blinking Green Dot Pill */}
+            <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 flex items-center gap-1 rounded-full border border-cyan-400/40 bg-[#060a14]/95 px-2 py-0.5 text-[10px] font-semibold text-white shadow-md whitespace-nowrap">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+              24/7
+            </span>
+          </div>
         )}
       </motion.button>
     </div>
