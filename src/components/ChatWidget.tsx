@@ -1,11 +1,11 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  MessageSquare,
   X,
   ArrowUp,
   Loader2,
   ArrowRight,
+  Sparkles,
 } from "lucide-react";
 import { FunctionsHttpError } from "@supabase/supabase-js";
 import gpflowIcon from "@/assets/gpflow-icon.png";
@@ -52,6 +52,7 @@ const getFunctionErrorMessage = async (error: FunctionsHttpError) => {
 
 const ChatWidget = () => {
   const [open, setOpen] = useState(false);
+  const [showNudge, setShowNudge] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [sessionId] = useState(() => {
@@ -70,6 +71,17 @@ const ChatWidget = () => {
   ]);
 
   const bottomRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (open) {
+      setShowNudge(false);
+      return;
+    }
+    const timer = setTimeout(() => {
+      setShowNudge(true);
+    }, 3500);
+    return () => clearTimeout(timer);
+  }, [open]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -131,7 +143,7 @@ const ChatWidget = () => {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end pointer-events-none">
       <AnimatePresence>
         {open && (
           <motion.div
@@ -139,7 +151,7 @@ const ChatWidget = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.96 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-3 w-[calc(100vw-2rem)] sm:w-[380px] rounded-3xl overflow-hidden flex flex-col border border-white/[0.1]"
+            className="pointer-events-auto mb-3 w-[calc(100vw-2rem)] sm:w-[380px] rounded-3xl overflow-hidden flex flex-col border border-white/[0.1]"
             style={{
               background: "linear-gradient(180deg, #0b1120 0%, #060a14 100%)",
               boxShadow:
@@ -299,20 +311,73 @@ const ChatWidget = () => {
         )}
       </AnimatePresence>
 
+      {/* Dismissible Greeting Nudge (Desktop only so mobile stays uncluttered) */}
+      <AnimatePresence>
+        {!open && showNudge && (
+          <motion.div
+            initial={{ opacity: 0, y: 10, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 8, scale: 0.95 }}
+            className="hidden sm:block pointer-events-auto relative mb-3 max-w-[235px] rounded-2xl rounded-br-sm border border-cyan-400/30 bg-slate-900/95 px-3.5 py-2.5 text-xs text-slate-200 shadow-[0_10px_30px_rgba(14,165,233,0.25)] backdrop-blur-md"
+          >
+            <button
+              type="button"
+              onClick={() => setShowNudge(false)}
+              aria-label="Close message"
+              className="absolute -top-2 -left-2 flex h-5 w-5 items-center justify-center rounded-full border border-white/15 bg-slate-800 text-slate-400 hover:text-white cursor-pointer"
+            >
+              <X className="h-3 w-3" />
+            </button>
+            <div
+              onClick={() => {
+                setShowNudge(false);
+                setOpen(true);
+              }}
+              className="cursor-pointer leading-relaxed"
+            >
+              <span className="font-semibold text-cyan-300">Need help?</span>{" "}
+              Ask how we can save your team time on repetitive customer messages.
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Floating Toggle Button */}
       <motion.button
         type="button"
-        onClick={() => setOpen((prev) => !prev)}
-        aria-label={open ? "Close chat" : "Open chat"}
+        onClick={() => {
+          setShowNudge(false);
+          setOpen((prev) => !prev);
+        }}
+        aria-label={open ? "Close chat" : "Open support chat"}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
-        className="relative w-14 h-14 rounded-full flex items-center justify-center text-white shadow-2xl cursor-pointer"
+        className="pointer-events-auto group relative flex items-center gap-2.5 rounded-full p-3.5 sm:px-5 sm:py-3.5 text-white shadow-[0_0_25px_rgba(14,165,233,0.45)] transition-all duration-300 hover:shadow-[0_0_35px_rgba(99,102,241,0.65)] cursor-pointer"
         style={{
           background: "linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%)",
-          boxShadow: "0 8px 30px rgba(14, 165, 233, 0.38)",
         }}
       >
-        {open ? <X className="w-5 h-5" /> : <MessageSquare className="w-5 h-5" />}
+        {/* Soft pulsing ring when closed */}
+        {!open && (
+          <span className="pointer-events-none absolute inset-0 rounded-full bg-cyan-400/30 animate-ping opacity-40" />
+        )}
+
+        {/* Online green dot */}
+        <span className="absolute -top-0.5 -right-0.5 flex h-3.5 w-3.5">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+          <span className="relative inline-flex h-3.5 w-3.5 rounded-full border-2 border-[#020617] bg-emerald-400" />
+        </span>
+
+        {open ? (
+          <X className="h-5 w-5 relative z-10" />
+        ) : (
+          <>
+            <Sparkles className="h-5 w-5 relative z-10 text-cyan-100" />
+            <span className="hidden sm:inline text-sm font-semibold tracking-wide relative z-10">
+              Quick Question?
+            </span>
+          </>
+        )}
       </motion.button>
     </div>
   );
