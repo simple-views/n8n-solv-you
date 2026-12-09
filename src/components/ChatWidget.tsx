@@ -3,12 +3,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   X,
   ArrowUp,
-  Loader2,
   ArrowRight,
 } from "lucide-react";
 import { FunctionsHttpError } from "@supabase/supabase-js";
 import gpflowIcon from "@/assets/gpflow-icon.png";
-import supportAvatar from "@/assets/support-avatar-transparent.png";
+import supportAvatar from "@/assets/support-avatar.png";
 import { supabase } from "@/integrations/supabase/client";
 import {
   createN8nChatRequestBody,
@@ -66,7 +65,7 @@ const ChatWidget = () => {
     {
       id: "welcome",
       role: "assistant",
-      text: "Hi! Thanks for connecting with GPFlowAI. Ask me anything about how we build custom WhatsApp, Website, or Email support workflows for your business.",
+      text: "Hi! Need help automating your WhatsApp, Website, or Email inquiries? Ask anything below.",
     },
   ]);
 
@@ -162,22 +161,20 @@ const ChatWidget = () => {
             {/* Header */}
             <div className="px-5 py-4 flex items-center justify-between bg-white/[0.02] border-b border-white/[0.07]">
               <div className="flex items-center gap-3">
-                <div className="relative">
-                  <div className="w-10 h-10 rounded-full border border-cyan-400/40 overflow-hidden shadow-[0_0_16px_rgba(14,165,233,0.25)]">
-                    <img
-                      src={gpflowIcon}
-                      alt="GPFlowAI"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#0b1120]" />
+                <div className="w-10 h-10 rounded-full border border-cyan-400/40 overflow-hidden shadow-[0_0_16px_rgba(14,165,233,0.25)] shrink-0">
+                  <img
+                    src={gpflowIcon}
+                    alt="GPFlowAI"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
                 <div>
                   <h4 className="text-sm font-semibold text-white tracking-tight">
                     GPFlowAI
                   </h4>
-                  <p className="text-[11px] text-slate-400">
-                    Online • Instant Support
+                  <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-slate-400">
+                    <span className="h-2 w-2 rounded-full bg-emerald-400 shrink-0" />
+                    Online
                   </p>
                 </div>
               </div>
@@ -248,6 +245,7 @@ const ChatWidget = () => {
                 </div>
               )}
 
+              {/* WhatsApp-Style 3-Dot Typing Indicator */}
               {loading && (
                 <div className="flex items-end gap-2.5 justify-start">
                   <div className="w-6 h-6 rounded-full border border-cyan-400/35 overflow-hidden shrink-0">
@@ -257,9 +255,20 @@ const ChatWidget = () => {
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <div className="px-3.5 py-2.5 rounded-2xl rounded-bl-md bg-white/[0.05] text-slate-300 text-xs flex items-center gap-2">
-                    <Loader2 className="w-3.5 h-3.5 animate-spin text-cyan-400" />
-                    Typing...
+                  <div className="px-4 py-3 rounded-2xl rounded-bl-md bg-white/[0.05] flex items-center gap-1.5">
+                    {[0, 1, 2].map((dot) => (
+                      <motion.span
+                        key={dot}
+                        className="w-1.5 h-1.5 rounded-full bg-slate-300"
+                        animate={{ y: [0, -4, 0], opacity: [0.4, 1, 0.4] }}
+                        transition={{
+                          duration: 0.9,
+                          repeat: Infinity,
+                          delay: dot * 0.18,
+                          ease: "easeInOut",
+                        }}
+                      />
+                    ))}
                   </div>
                 </div>
               )}
@@ -360,16 +369,14 @@ const ChatWidget = () => {
           </div>
         ) : (
           <>
-            {/* Full Avatar Icon (no overlap, black background blended out) */}
             <div className="h-14 w-14 sm:h-16 sm:w-16">
               <img
                 src={supportAvatar}
                 alt="GPFlowAI 24/7 Support"
-                className="h-full w-full object-contain mix-blend-screen"
+                className="h-full w-full object-contain drop-shadow-[0_6px_16px_rgba(14,165,233,0.35)]"
               />
             </div>
 
-            {/* 24/7 + Blinking Green Dot Pill positioned cleanly underneath */}
             <span className="mt-1 flex items-center gap-1 rounded-full border border-cyan-400/40 bg-[#060a14]/95 px-2.5 py-0.5 text-[10px] font-semibold text-white shadow-md whitespace-nowrap">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
               24/7
