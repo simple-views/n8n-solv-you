@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Building2, Check, ArrowRight } from "lucide-react";
+import { Building2, ArrowUpRight } from "lucide-react";
 import ScrollReveal from "./ScrollReveal";
 
 const projects = [
@@ -13,11 +13,11 @@ const projects = [
       "Built an automated WhatsApp support system that understands every service category, answers queries accurately in seconds, collects buyer details automatically, and alerts the team whenever a hot inquiry needs human attention.",
     result:
       "Response time dropped to seconds, 24/7 inquiry handling is live, manual follow-up effort is drastically reduced, and serious buyer details are captured automatically.",
-    outcomes: [
-      "Instant Replies in Seconds",
-      "24/7 Automated Coverage",
-      "Zero Manual Follow-Up Effort",
-      "Auto Lead Capture & Alerts",
+    tags: [
+      "Instant Replies",
+      "24/7 Live",
+      "Reduce Manual Effort",
+      "Auto Lead Capture",
     ],
   },
 ];
@@ -46,7 +46,7 @@ const PortfolioSection = () => {
           {projects.map((project, index) => (
             <ScrollReveal key={project.title} delay={index * 0.15}>
               <motion.div
-                className="bg-white rounded-3xl overflow-hidden h-full border border-slate-200/90 shadow-[0_18px_45px_-15px_rgba(15,23,42,0.08)]"
+                className="bg-white rounded-3xl overflow-hidden h-full border border-slate-200/90 shadow-[0_16px_40px_-15px_rgba(15,23,42,0.08)]"
                 whileHover={{ y: -4 }}
                 transition={{ duration: 0.25 }}
               >
@@ -60,7 +60,7 @@ const PortfolioSection = () => {
                 />
 
                 <div className="p-6 sm:p-9">
-                  {/* Top Row: Exact Company Name (No Star) + Live Status */}
+                  {/* Company Name (No Star) + Live Status */}
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-blue-600 tracking-tight">
                       <Building2 className="w-4 h-4 text-blue-600 shrink-0" />
@@ -108,39 +108,28 @@ const PortfolioSection = () => {
                     </div>
                   </div>
 
-                  {/* Clean 2x2 Key Outcomes Grid */}
-                  <div className="mt-7 pt-6 border-t border-slate-100">
-                    <span className="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">
-                      Key Business Outcomes
-                    </span>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                      {project.outcomes.map((item) => (
-                        <div
-                          key={item}
-                          className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-slate-50/90 border border-slate-200/70 text-xs sm:text-[13px] font-semibold text-slate-800"
-                        >
-                          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-blue-600/10 text-blue-600 shrink-0">
-                            <Check className="w-3 h-3 stroke-[2.5]" />
-                          </span>
-                          {item}
-                        </div>
-                      ))}
-                    </div>
+                  {/* Clean Outcome Pills */}
+                  <div className="flex flex-wrap gap-2 mt-7 pt-5 border-t border-slate-100">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700"
+                      >
+                        {tag}
+                      </span>
+                    ))}
                   </div>
-                </div>
 
-                {/* Bottom Action Footer Bar */}
-                <div className="px-6 sm:px-9 py-4 bg-slate-50 border-t border-slate-200/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                  <p className="text-xs sm:text-sm font-medium text-slate-600">
-                    Want a similar WhatsApp system for your business?
-                  </p>
-                  <a
-                    href="#contact"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white cta-gradient shadow-sm hover:opacity-95 transition-opacity shrink-0"
-                  >
-                    Book Free Call
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </a>
+                  {/* Simple Link Below Tags */}
+                  <div className="mt-4">
+                    <a
+                      href="#contact"
+                      className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-blue-600 hover:text-blue-700 hover:underline underline-offset-4"
+                    >
+                      Want this for your business?
+                      <ArrowUpRight className="w-4 h-4" />
+                    </a>
+                  </div>
                 </div>
               </motion.div>
             </ScrollReveal>
