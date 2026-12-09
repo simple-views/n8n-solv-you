@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { FunctionsHttpError } from "@supabase/supabase-js";
 import gpflowIcon from "@/assets/gpflow-icon.png";
-import supportAvatar from "@/assets/support-avatar.png";
+import supportAvatar from "@/assets/support-avatar-transparent.png";
 import { supabase } from "@/integrations/supabase/client";
 import {
   createN8nChatRequestBody,
