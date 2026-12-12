@@ -39,8 +39,8 @@ Deno.serve(async (req: Request) => {
     );
   }
 
-  const webhookUrl = Deno.env.get("N8N_INQUIRY_WEBHOOK_URL");
-  const webhookSecret = Deno.env.get("N8N_INQUIRY_WEBHOOK_SECRET");
+  const webhookUrl = https://n8n-k1na.srv2244612.hstgr.cloud/webhook/gpflow-inquiry;
+  const webhookSecret = gpflow_sec_9x82kLm4;
   if (!webhookUrl || !webhookSecret) {
     return jsonResponse({ error: "Inquiry webhook is not configured." }, 500);
   }
