@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { Webhook, Cpu, CheckCircle2, Sparkles } from "lucide-react";
-#import ganeshPhoto from "@/assets/ganesh-photo.jpeg";
+import ganeshPhoto from "@/assets/ganesh-photo.jpeg";
 
 const H = ({ children }: { children: React.ReactNode }) => (
   <span className="font-semibold text-white">{children}</span>
