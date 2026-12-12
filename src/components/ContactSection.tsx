@@ -8,10 +8,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import { submitInquiry } from "@/lib/inquirySubmission";
 import ScrollReveal from "./ScrollReveal";
-
-// Paste your n8n Production Webhook URL here when ready
-const N8N_WEBHOOK_URL = "";
 
 const SERVICE_OPTIONS = [
   "WhatsApp Support",
@@ -36,6 +34,7 @@ const ContactSection = () => {
     services: string[];
   } | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const toggleService = (service: string) => {
     setSelectedServices((prev) =>
@@ -48,6 +47,7 @@ const ContactSection = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrors({});
+    setSubmitError(null);
 
     const result = contactSchema.safeParse(form);
     if (!result.success) {
@@ -61,6 +61,21 @@ const ContactSection = () => {
 
     setLoading(true);
 
+    try {
+      await submitInquiry({
+        name: result.data.name,
+        email: result.data.email,
+        phone: result.data.phone || "",
+        services: selectedServices,
+        requirement: result.data.message || "",
+        source: "gpflowai-website",
+      });
+    } catch {
+      setSubmitError("I couldn't send your inquiry right now. Please try again or reach out directly.");
+      setLoading(false);
+      return;
+    }
+
     const servicesText =
       selectedServices.length > 0 ? selectedServices.join(", ") : "General Automation";
     const formattedMessage = [
@@ -71,42 +86,16 @@ const ContactSection = () => {
       .filter(Boolean)
       .join("\n");
 
-    // 1. Save to Supabase (keeps existing table schema working)
-    const { error } = await supabase.from("contact_submissions").insert({
-      name: result.data.name,
-      email: result.data.email,
-      message: formattedMessage,
-    });
-
-    // 2. Optional n8n Webhook (runs automatically once N8N_WEBHOOK_URL is added)
-    if (N8N_WEBHOOK_URL) {
-      try {
-        await fetch(N8N_WEBHOOK_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            name: result.data.name,
-            email: result.data.email,
-            phone: result.data.phone || "",
-            services: selectedServices,
-            message: result.data.message || "",
-            submittedAt: new Date().toISOString(),
-          }),
-        });
-      } catch (webhookErr) {
-        console.error("n8n webhook error:", webhookErr);
-      }
-    }
-
-    setLoading(false);
-
-    if (error) {
-      toast({
-        title: "Something went wrong",
-        description: "Please try submitting again in a moment.",
-        variant: "destructive",
+    let savedCopy = false;
+    try {
+      const { error } = await supabase.from("contact_submissions").insert({
+        name: result.data.name,
+        email: result.data.email,
+        message: formattedMessage,
       });
-      return;
+      savedCopy = !error;
+    } catch {
+      savedCopy = false;
     }
 
     setSubmittedInfo({
@@ -115,12 +104,19 @@ const ContactSection = () => {
     });
     setForm({ name: "", email: "", phone: "", message: "" });
     setSelectedServices([]);
-    toast({ title: "Inquiry received!", description: "I'll get back to you within 24 hours." });
+    setLoading(false);
+    toast({
+      title: "Inquiry received!",
+      description: savedCopy
+        ? "I'll get back to you within 24 hours."
+        : "Your inquiry was delivered, but a saved copy couldn't be added to the admin inbox.",
+    });
   };
 
   const resetForm = () => {
     setSubmittedInfo(null);
     setErrors({});
+    setSubmitError(null);
   };
 
   return (
@@ -350,6 +346,15 @@ const ContactSection = () => {
                       />
                       {errors.message && <p className="text-xs text-red-400">{errors.message}</p>}
                     </div>
+
+                    {submitError && (
+                      <p
+                        role="alert"
+                        className="rounded-xl border border-red-400/20 bg-red-500/10 px-4 py-3 text-sm text-red-200"
+                      >
+                        {submitError}
+                      </p>
+                    )}
 
                     {/* Submit Button */}
                     <motion.div whileHover={{ scale: 1.015 }} whileTap={{ scale: 0.985 }}>
